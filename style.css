@@ -758,3 +758,19 @@ body.library-home-active.has-track .mini-player{display:grid!important}
 .alphabet-index,.alphabet-current{display:none}
 body.library-home-active .alphabet-index{display:flex}
 body.library-home-active .alphabet-current{display:grid}
+
+/* MUSIC NOVA v11 — colecciones funcionales */
+#page-library.collections-view .track-header,#page-library.collections-view .alphabet-index,#page-library.collections-view .alphabet-current{display:none!important}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:8px 0 28px}
+.collection-card{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:84px;padding:11px;border:1px solid #ffffff17;border-radius:14px;background:linear-gradient(145deg,#171a19,#0b0d0d);color:#fff;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.collection-card:hover{transform:translateY(-2px);border-color:#c6ad7b77;background:linear-gradient(145deg,#20221e,#101211)}
+.collection-card>img,.collection-art{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:10px;background:#202522}
+.collection-art{display:grid;place-items:center;color:#d8bd89;font-size:25px}
+.collection-card-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:5px}
+.collection-card-copy b{overflow:hidden;color:#f4f1e9;font:700 13px Outfit,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.collection-card-copy small{color:#969b95;font-size:10px}
+.collection-arrow{color:#c9b17e;font-size:18px}
+.collection-filter-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:11px 12px;border:1px solid #c8ac7740;border-radius:11px;background:#c8ac770d;color:#c8c1b2;font-size:11px}
+.collection-filter-banner b{color:#f2e5c9}
+.collection-filter-banner button{flex:0 0 auto;padding:7px 9px;border:1px solid #ffffff25;border-radius:8px;background:#171a18;color:#eee;font:600 10px Outfit,sans-serif}
+@media(max-width:760px){.collection-grid{grid-template-columns:1fr;gap:8px}.collection-card{min-height:72px;padding:9px}.collection-card>img,.collection-art{width:50px;height:50px;flex-basis:50px}.collection-filter-banner{align-items:flex-start;flex-direction:column}}
