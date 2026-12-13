@@ -12,7 +12,7 @@
 <div class="ambient" aria-hidden="true"></div><div class="app">
 <aside class="sidebar"><div class="brand"><span class="brand-mark">♫</span><span>NEXORA <span>MÚSICA</span></span></div><div class="nav-label">NAVEGACIÓN</div><nav class="nav"><button class="active" data-scroll="inicio"><span class="nav-ico">⌂</span>Inicio</button><button data-scroll="explorar"><span class="nav-ico">◉</span>Explorar</button><button data-scroll="tendencias"><span class="nav-ico">↗</span>En tendencia</button><button data-scroll="biblioteca"><span class="nav-ico">▤</span>Mi biblioteca</button><button data-scroll="favoritos"><span class="nav-ico">♡</span>Mis favoritos</button></nav><div class="sidebar-bottom"><div class="upgrade"><strong>Tu música, tu espacio.</strong><p>Descubre canciones y crea una colección a tu manera.</p><button id="goLibrary">Abrir biblioteca ↗</button></div></div></aside>
 <main id="inicio">
-<header class="topbar"><div class="mobile-brand"><span class="brand-mark">♫</span>NEXORA</div><label class="search"><span>⌕</span><input id="search" placeholder="Buscar canciones, artistas o álbumes..." autocomplete="off"></label><div class="top-actions"><button class="icon-btn" id="notifications" aria-label="Ver avisos" title="Ver avisos">♧</button><div class="profile">NX</div></div></header>
+<header class="topbar"><div class="mobile-brand"><span class="brand-mark">♫</span>NEXORA</div><label class="search"><span>⌕</span><input id="search" placeholder="Buscar canciones, artistas o álbumes..." autocomplete="off"></label><div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Sugerencias de búsqueda" hidden></div><div class="top-actions"><button class="icon-btn" id="notifications" aria-label="Ver avisos" title="Ver avisos">♧</button><div class="profile">NX</div></div></header>
 <section class="hero"><div class="hero-copy"><div class="hero-kicker"><span class="hero-kicker-dot"></span> NEXORA PRESENTA <span class="hero-kicker-line"></span> EXPERIENCIA MUSICAL</div><h1>Siente el ritmo.<br><em>Vive el sonido.</em></h1><p>Una nueva canción puede cambiar tu momento. Explora, escucha y encuentra tu próxima favorita.</p><div class="hero-buttons"><button class="primary" id="heroPlay"><span class="button-play-icon">▶</span> Escuchar selección</button><button class="secondary" id="exploreBtn">Explorar canciones <span aria-hidden="true">↗</span></button></div><div class="hero-footnote"><span>♫</span> DESCUBRE · ESCUCHA · REPITE</div></div><div class="hero-art" aria-hidden="true"><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="wave-core">♫</span></div></section>
 <section class="sound-stage" aria-label="Experiencia musical">
 <div class="visual-card"><div class="visual-top"><strong>El ritmo de tu música</strong><span class="live-tag">VISUALIZADOR EN VIVO</span></div><canvas id="visualizer" aria-label="Visualizador de audio reactivo con partículas"></canvas><div class="audio-fx" aria-label="Efectos de audio"><button type="button" class="fx-button" id="bassFx" aria-pressed="false">♨ Graves</button><button type="button" class="fx-button" id="echoFx" aria-pressed="false">〰 Eco</button><span class="fx-hint">EFECTOS DE ESTUDIO</span></div><div class="visual-meta"><span id="visualTrack">MOTOR MUSICAL NEXORA</span><span>ESTADO · <span id="visualState">EN PAUSA</span></span></div></div>
@@ -71,7 +71,58 @@ function toggleFav(id){id=Number(id);favorites=isFav(id)?favorites.filter(x=>x!=
 document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){playId(p.dataset.play);return}const l=e.target.closest('[data-like]');if(l){toggleFav(l.dataset.like);return}const g=e.target.closest('[data-genre]');if(g){const list=tracks.filter(t=>t.genre===g.dataset.genre);renderTracks(list);$('#tendencias').scrollIntoView({behavior:'smooth'});toast('Mostrando el estilo: '+g.dataset.genre);return}const n=e.target.closest('[data-scroll]');if(n){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===n));document.getElementById(n.dataset.scroll).scrollIntoView({behavior:'smooth'});return}const j=e.target.closest('[data-jump]');if(j)document.getElementById(j.dataset.jump).scrollIntoView({behavior:'smooth'})});
 $('#notifications').onclick=()=>toast('No tienes avisos nuevos.');$('#play').onclick=togglePlay;$('#heroPlay').onclick=()=>{if(!audio.src)loadTrack(0,true);else togglePlay()};$('#exploreBtn').onclick=()=>$('#explorar').scrollIntoView({behavior:'smooth'});$('#goLibrary').onclick=()=>$('#biblioteca').scrollIntoView({behavior:'smooth'});$('#next').onclick=nextTrack;$('#previous').onclick=prevTrack;$('#shuffle').onclick=()=>{shuffle=!shuffle;$('#shuffle').style.color=shuffle?'var(--lime)':'#aaaab5';toast(shuffle?'Reproducción aleatoria activada':'Reproducción aleatoria desactivada')};$('#repeat').onclick=()=>{repeat=!repeat;audio.loop=repeat;$('#repeat').style.color=repeat?'var(--lime)':'#aaaab5';toast(repeat?'Repetición activada':'Repetición desactivada')};$('#currentLike').onclick=()=>toggleFav(tracks[current].id);
 $('#volume').oninput=e=>audio.volume=Number(e.target.value);audio.volume=.7;audio.ontimeupdate=()=>{if(audio.duration){$('#progressFill').style.width=(audio.currentTime/audio.duration*100)+'%';$('#elapsed').textContent=formatTime(audio.currentTime);$('#duration').textContent=formatTime(audio.duration)}};$('#progress').onclick=e=>{if(audio.duration){const r=e.currentTarget.getBoundingClientRect();audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration}};audio.onended=()=>{if(!repeat)nextTrack()};audio.onplay=()=>{playing=true;$('#play').textContent='Ⅱ'};audio.onpause=()=>{playing=false;$('#play').textContent='▶'};
-$('#search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();const found=tracks.filter(t=>(t.title+' '+t.artist+' '+t.album+' '+t.genre).toLowerCase().includes(q));renderTracks(found)});
+const searchInput=$('#search'),searchBox=$('#searchSuggestions');
+function normalizeSearch(value){return value.toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim()}
+function searchMatches(query){
+ const q=normalizeSearch(query);
+ if(q.length<3)return [];
+ return tracks.map(t=>{
+  const fields=[t.title,t.artist,t.album,t.genre];
+  const score=fields.reduce((sum,value)=>sum+(normalizeSearch(value).startsWith(q)?4:normalizeSearch(value).includes(q)?2:0),0);
+  return {track:t,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.track);
+}
+function hideSearchSuggestions(){searchBox.hidden=true;searchInput.setAttribute('aria-expanded','false')}
+function showSearchSuggestions(matches,query){
+ if(!matches.length){
+  searchBox.innerHTML='<div class="search-empty">No encontramos coincidencias para <strong>'+query.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))+'</strong></div>';
+ }else{
+  searchBox.innerHTML='<div class="suggestion-heading">RESULTADOS EN NEXORA</div>'+matches.map(t=>'<button type="button" class="search-suggestion" role="option" data-search-play="'+t.id+'"><img src="'+t.cover+'" alt=""><span class="suggestion-copy"><strong>'+t.title+'</strong><small>'+t.artist+' · '+t.album+'</small></span><span class="suggestion-play">▶</span></button>').join('')+'<div class="suggestion-foot">Selecciona una canción para reproducirla</div>';
+ }
+ searchBox.hidden=false;searchInput.setAttribute('aria-expanded','true');
+}
+searchInput.setAttribute('role','combobox');
+searchInput.setAttribute('aria-autocomplete','list');
+searchInput.setAttribute('aria-controls','searchSuggestions');
+searchInput.setAttribute('aria-expanded','false');
+searchInput.addEventListener('input',()=>{
+ const query=searchInput.value.trim();
+ if(query.length<3){hideSearchSuggestions();renderTracks(tracks);return}
+ const matches=searchMatches(query);
+ showSearchSuggestions(matches,query);
+ renderTracks(tracks.filter(t=>(t.title+' '+t.artist+' '+t.album+' '+t.genre).toLowerCase().includes(query.toLowerCase())));
+});
+searchInput.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){hideSearchSuggestions();searchInput.blur();return}
+ if(e.key==='Enter'){
+  const first=searchBox.querySelector('[data-search-play]');
+  if(first){e.preventDefault();playId(first.dataset.searchPlay);hideSearchSuggestions();searchInput.blur()}
+ }
+});
+searchBox.addEventListener('click',e=>{
+ const option=e.target.closest('[data-search-play]');
+ if(!option)return;
+ playId(option.dataset.searchPlay);hideSearchSuggestions();searchInput.value='';
+ renderTracks(tracks);
+});
+searchInput.addEventListener('focus',()=>{
+ const q=searchInput.value.trim();
+ if(q.length>=3)showSearchSuggestions(searchMatches(q),q);
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.search')&&!e.target.closest('.search-suggestions'))hideSearchSuggestions();
+});
+
 
 /* Cola personal y visualizador reactivo */
 let playQueue=[],recentTracks=[];
