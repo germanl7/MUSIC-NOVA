@@ -14,26 +14,26 @@
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
-  <div class="side-brand"><span class="brand-icon">〰</span><span>MUSIC <b>WAVE</b></span></div>
+  <div class="side-brand"><span>MUSIC <b>NOVA</b></span></div>
   <div class="side-caption">TU ESPACIO</div>
   <nav class="side-nav">
-    <button class="side-link active" data-page="library"><span>▤</span> Biblioteca</button>
-    <button class="side-link" data-page="queue"><span>≋</span> Cola de reproducción</button>
+    <button class="side-link active" data-page="library"><span>♫</span> Música</button>
     <button class="side-link" data-page="favorites"><span>♡</span> Favoritos</button>
+    <button class="side-link" data-page="videos"><span>▣</span> Videos</button>
+    <button class="side-link" data-page="equalizer"><span>≋</span> Ecualizador</button>
+    <button class="side-link" data-page="themes"><span>✧</span> Temas</button>
+    <button class="side-link" data-page="hidden"><span>◌</span> Archivos ocultos</button>
+    <button class="side-link" data-page="settings"><span>⚙</span> Ajustes</button>
   </nav>
-  <div class="side-bottom">
-    <div class="side-note"><span class="note-orb">✦</span><strong>Tu sonido.<br>Tu universo.</strong><small>Una experiencia hecha para escuchar diferente.</small></div>
-    <button class="side-link settings-link" id="settingsBtn"><span>⚙</span> Ajustes</button>
-  </div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 <main class="main-area">
 <header class="topbar">
   <button class="mobile-menu icon-button" id="menuToggle" aria-label="Abrir menú">☰</button>
-  <div class="top-brand">MUSIC <b>WAVE</b></div>
+  <div class="top-brand">MUSIC <b>NOVA</b></div>
   <div class="top-spacer"></div>
   <label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Buscar canciones, artistas o álbumes..." autocomplete="off"><kbd>⌘ K</kbd></label>
-  <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+  <input id="fileInput" type="file" accept="audio/*" multiple hidden><input id="videoInput" type="file" accept="video/*" multiple hidden><input id="hiddenInput" type="file" accept="audio/*" multiple hidden><input id="themeInput" type="file" accept="image/*" hidden>
 </header>
 <section class="page active" id="page-library">
   <div class="page-heading"><div><span class="eyebrow">TU COLECCIÓN PERSONAL</span><h1>Música<span class="heading-dot">.</span></h1><p>Todo lo que te mueve, en un solo lugar.</p></div></div>
@@ -50,6 +50,80 @@
   <div class="page-heading"><div><span class="eyebrow">TUS IMPRESCINDIBLES</span><h1>Favoritos<span class="heading-dot">.</span></h1><p>Las canciones que siempre quieres volver a escuchar.</p></div></div>
   <div id="favoriteList" class="song-list"><div class="empty-state">Guarda una canción con el corazón para verla aquí.</div></div>
 </section>
+
+<section class="page" id="page-videos">
+ <div class="page-heading"><div><span class="eyebrow">TU COLECCIÓN VISUAL</span><h1>Videos<span class="heading-dot">.</span></h1><p>Guarda y reproduce tus videos en MUSIC NOVA.</p></div><button class="gold-button" id="addVideos">＋ Subir videos</button></div>
+ <div class="video-grid" id="videoGrid"><div class="empty-state">Todavía no has guardado videos.</div></div>
+</section>
+<section class="page" id="page-equalizer">
+ <div class="subpage-head"><button class="back-button" data-back>←</button><h1>Efectos de sonido</h1><span>〽</span></div>
+ <div class="eq-panel">
+  <div class="eq-title"><div><small>CONTROL DE AUDIO</small><h2>Ecualizador</h2></div><label class="switch"><input id="eqPower" type="checkbox" checked><span></span></label></div>
+  <div class="eq-preset-row"><select id="eqPreset"><option>Normal</option><option>Bajo</option><option>Pop</option><option>Rock</option><option>Clásica</option><option>Jazz</option><option>Voz</option></select><button id="editPreset" title="Editar preset">✎</button><button id="savePreset" title="Guardar preset">▣</button></div>
+  <div class="eq-bands" id="eqBands">
+   <label><input type="range" min="-12" max="12" value="0" data-band="0"><b>60</b><small>Hz</small></label>
+   <label><input type="range" min="-12" max="12" value="0" data-band="1"><b>230</b><small>Hz</small></label>
+   <label><input type="range" min="-12" max="12" value="0" data-band="2"><b>910</b><small>Hz</small></label>
+   <label><input type="range" min="-12" max="12" value="0" data-band="3"><b>3.6k</b><small>Hz</small></label>
+   <label><input type="range" min="-12" max="12" value="0" data-band="4"><b>14k</b><small>Hz</small></label>
+  </div>
+  <div class="eq-section-row"><b>Reverberación</b><select id="reverbPreset"><option>Ninguno</option><option>Sala</option><option>Iglesia</option><option>Baño</option><option>Concierto</option></select></div>
+  <div class="eq-knobs">
+   <label><span>Graves</span><input id="bassKnob" type="range" min="0" max="100" value="50"><b id="bassValue">50</b></label>
+   <label><span>Virtualizador 3D</span><input id="virtualizer" type="checkbox"><b>Activar</b></label>
+  </div>
+  <div class="eq-section-row"><b>Volumen general</b><output id="volumeValue">100%</output></div><input class="eq-long" id="masterVolume" type="range" min="0" max="100" value="100">
+  <div class="eq-section-row"><b>Altavoz</b><label class="switch"><input id="speakerPower" type="checkbox" checked><span></span></label></div><input class="eq-long" id="speakerVolume" type="range" min="0" max="100" value="100">
+  <div class="eq-section-row"><b>Balance</b><label class="switch"><input id="balancePower" type="checkbox"><span></span></label></div><div class="balance-row"><span>Izquierda</span><input id="balanceRange" type="range" min="-100" max="100" value="0"><span>Derecha</span></div>
+ </div>
+</section>
+<section class="page" id="page-themes">
+ <div class="subpage-head"><button class="back-button" data-back>←</button><h1>Temas</h1><span>♫</span></div>
+ <div class="theme-categories" id="themeCategories"><button class="active" data-category="Todas">Todas</button><button data-category="Natural">Natural</button><button data-category="Dibujos">Dibujos</button><button data-category="Espacio">Espacio</button><button data-category="Animales">Animales</button><button data-category="Degradados">Degradados</button></div>
+ <button class="gold-button upload-theme" id="uploadTheme">▧ Subir mi foto</button>
+ <div class="theme-grid" id="themeGrid"></div><p class="theme-help">Toca una tarjeta para previsualizarla. Tócala otra vez para aplicar el tema.</p>
+</section>
+<section class="page" id="page-hidden">
+ <div class="subpage-head"><button class="back-button" data-back>←</button><h1>Archivos ocultos</h1><span>◌</span></div>
+ <div class="hidden-empty" id="hiddenList"><div class="hidden-folder">▱</div><h3>No se encontraron archivos ocultos</h3><p>Las canciones que ocultes se guardarán aquí.</p></div>
+ <button class="gold-button hidden-add" id="addHidden">＋ Agregar archivos</button>
+</section>
+<section class="page" id="page-settings">
+ <div class="subpage-head"><button class="back-button" data-back>←</button><h1>Ajustes</h1><span>⚙</span></div>
+ <div class="settings-groups" id="settingsGroups">
+  <section class="settings-group"><h3>🎧 Auriculares / Bluetooth</h3>
+   <label class="setting-row"><span><b>Reanudar al conectar</b><small>Preferencia al volver a conectar auriculares.</small></span><input type="checkbox" data-setting="resumeOnConnect"></label>
+   <label class="setting-row"><span><b>Pausa al desconectar</b><small>Preferencia de pausa al desconectar.</small></span><input type="checkbox" data-setting="pauseOnDisconnect"></label>
+   <label class="setting-row"><span><b>Activar automáticamente Bluetooth</b><small>El navegador no permite encender Bluetooth por la app.</small></span><input type="checkbox" data-setting="autoBluetooth"></label>
+   <label class="setting-row"><span><b>Pausa Bluetooth</b><small>Preferencia para desconexión de parlantes.</small></span><input type="checkbox" data-setting="pauseBluetooth"></label>
+   <label class="setting-row"><span><b>Controles de auriculares</b><small>Usar controles multimedia del dispositivo.</small></span><input type="checkbox" data-setting="headphoneControls" checked></label>
+  </section>
+  <section class="settings-group"><h3>▶️ Reproducir</h3>
+   <label class="setting-row"><span><b>Desliza para cambiar canción</b></span><input type="checkbox" data-setting="swipeTracks" checked></label>
+   <label class="setting-row"><span><b>Agitar para cambiar</b></span><input type="checkbox" data-setting="shakeTracks"></label>
+   <label class="setting-row"><span><b>Seguir sonando en otras apps</b><small>Depende del navegador y del sistema.</small></span><input type="checkbox" data-setting="backgroundAudio" checked></label>
+   <label class="setting-row"><span><b>Volver a reproducir</b></span><input type="checkbox" data-setting="repeatTrack"></label>
+   <label class="setting-row"><span><b>Avance rápido</b></span><input type="checkbox" data-setting="seekControls" checked></label>
+   <label class="setting-row"><span><b>Cola tras buscar</b></span><input type="checkbox" data-setting="searchToQueue"></label>
+  </section>
+  <section class="settings-group"><h3>📃 Lista de reproducción</h3>
+   <label class="setting-row"><span><b>Orden de canciones nuevas</b><small>Las nuevas se muestran primero.</small></span><select data-setting="newSongsOrder"><option value="top">Arriba</option><option value="bottom">Abajo</option></select></label>
+   <label class="setting-row"><span><b>Límite inteligente</b><small>Mostrar solo las canciones recientes.</small></span><input type="checkbox" data-setting="smartLimit"></label>
+  </section>
+  <section class="settings-group"><h3>🔔 Notificación</h3><label class="setting-row"><span><b>Control desde la barra</b><small>Controles multimedia si el navegador los admite.</small></span><input type="checkbox" data-setting="mediaControls" checked></label></section>
+  <section class="settings-group"><h3>🌙 General</h3>
+   <label class="setting-row"><span><b>Modo nocturno</b></span><input type="checkbox" data-setting="nightMode" checked></label>
+   <label class="setting-row"><span><b>Ecualizador de 10 bandas</b><small>El ecualizador actual usa 5 bandas.</small></span><input type="checkbox" data-setting="tenBands"></label>
+   <button class="setting-action" id="removeDuplicates">Buscar duplicadas</button>
+   <label class="setting-row"><span><b>Color de énfasis</b></span><select data-setting="accentColor"><option value="gold">Dorado</option><option value="silver">Plateado</option><option value="copper">Cobre</option></select></label>
+   <label class="setting-row"><span><b>Carpetas ocultas</b></span><input type="checkbox" data-setting="hiddenFolders" checked></label>
+   <label class="setting-row"><span><b>Mostrar directorio</b></span><input type="checkbox" data-setting="showDirectory"></label>
+   <label class="setting-row"><span><b>Rotación de portada</b></span><input type="checkbox" data-setting="coverRotation" checked></label>
+   <label class="setting-row"><span><b>Pantalla encendida</b></span><input type="checkbox" data-setting="keepScreenOn"></label>
+  </section>
+ </div>
+</section>
+
 </main>
 </div>
 <div class="mini-player" id="miniPlayer">
@@ -77,12 +151,12 @@
 (()=>{
  const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
  const audio=$('#audio'), input=$('#fileInput'), overlay=$('#playerOverlay'), sidebar=$('#sidebar');
- const state={tracks:[],index:-1,pickedId:null,queue:[],likes:new Set(),shuffle:false,repeat:false,effect:'',search:'',sort:false};
+ const state={tracks:[],hiddenTracks:[],videos:[],index:-1,pickedId:null,queue:[],likes:new Set(),shuffle:false,repeat:false,effect:'',search:'',sort:false,settings:{},themePreview:null,themeCategory:'Todas'};
  const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)};
  const fmt=n=>Number.isFinite(n)&&n>0?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const current=()=>state.tracks[state.index]||null;
- const dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('music-wave-library',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('tracks'))d.createObjectStore('tracks',{keyPath:'id'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+ const dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('music-wave-library',3);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('tracks'))d.createObjectStore('tracks',{keyPath:'id'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings');if(!d.objectStoreNames.contains('videos'))d.createObjectStore('videos',{keyPath:'id'});if(!d.objectStoreNames.contains('hiddenTracks'))d.createObjectStore('hiddenTracks',{keyPath:'id'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
  async function db(mode,store,fn){const d=await dbPromise;return new Promise((resolve,reject)=>{const tx=d.transaction(store,mode),s=tx.objectStore(store),r=fn(s);tx.oncomplete=()=>resolve(r?.result);tx.onerror=()=>reject(tx.error)})}
  const saveTrack=t=>db('readwrite','tracks',s=>s.put({id:t.id,title:t.title,artist:t.artist,album:t.album,duration:t.duration,blob:t.blob,liked:state.likes.has(t.id)}));
  const saveSettings=()=>db('readwrite','settings',s=>{s.put([...state.queue],'queue');s.put(state.index>=0?current()?.id:null,'current');s.put(state.repeat,'repeat');s.put(state.shuffle,'shuffle');s.put([...state.likes],'likes')});
@@ -101,7 +175,7 @@
  function next(){if(!state.tracks.length)return;let i;if(state.queue.length){const id=state.queue.shift();i=state.tracks.findIndex(t=>t.id===id);renderQueue()}else i=state.shuffle&&state.tracks.length>1?(()=>{let n;do{n=Math.floor(Math.random()*state.tracks.length)}while(n===state.index);return n})():(state.index+1)%state.tracks.length;playAt(Math.max(0,i))}
  function previous(){if(!current())return;if(audio.currentTime>3){audio.currentTime=0;return}playAt((state.index-1+state.tracks.length)%state.tracks.length)}
  async function addFiles(files){const accepted=[...files].filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|flac|opus)$/i.test(f.name));if(!accepted.length){toast('No se encontraron archivos de audio compatibles');return}for(const file of accepted){const t={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),title:file.name.replace(/\.[^.]+$/,''),artist:'Archivo local',album:'Mi dispositivo',duration:0,blob:file,url:URL.createObjectURL(file)};state.tracks.push(t);try{await saveTrack(t)}catch{toast('No se pudo guardar un archivo; revisa el espacio disponible')}}render();toast(accepted.length+' canción(es) añadida(s) a tu biblioteca');}
- function setPage(name){all('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));all('.side-link[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));hideSidebar();window.scrollTo({top:0,behavior:'smooth'})}
+ function setPage(name){all('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));all('.side-link[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));hideSidebar();if(name==='videos')renderVideos();if(name==='hidden')renderHidden();if(name==='themes')renderThemes();if(name==='settings')loadSettingsUI();window.scrollTo({top:0,behavior:'smooth'})}
  function openTrackMenu(id,button){const i=state.tracks.findIndex(t=>String(t.id)===String(id));if(i<0)return;const m=$('#trackMenu'),r=button.getBoundingClientRect();m.style.top=Math.max(10,Math.min(r.bottom+5,innerHeight-390))+'px';m.style.left=Math.max(10,Math.min(r.right-245,innerWidth-257))+'px';m.dataset.index=i;m.classList.add('show')}
  input.addEventListener('change',e=>{const files=[...e.target.files];e.target.value='';if(files.length)addFiles(files)});
  $('#emptyUpload')?.addEventListener('click',()=>input.click());$('#addSongsButton').addEventListener('click',()=>input.click());
@@ -128,11 +202,11 @@
  $('#mixAll').addEventListener('click',()=>{if(!state.tracks.length){toast('Primero añade canciones a tu biblioteca');return}const i=Math.floor(Math.random()*state.tracks.length);state.pickedId=state.tracks[i].id;setPage('library');all('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='Canciones'));state.search='';$('#searchInput').value='';renderSongs();const row=[...all('[data-track]')].find(x=>x.dataset.track===String(state.pickedId));row?.scrollIntoView({behavior:'smooth',block:'center'});toast('Canción elegida: '+state.tracks[i].title)});
  $('#sortButton').addEventListener('click',()=>{state.sort=!state.sort;state.tracks.sort((a,b)=>state.sort?a.title.localeCompare(b.title):b.title.localeCompare(a.title));render();toast(state.sort?'Orden A–Z':'Orden Z–A')});
  $('#viewButton').addEventListener('click',()=>$('#songList').classList.toggle('compact'));
- $('#settingsBtn').addEventListener('click',()=>toast('Tu biblioteca se guarda automáticamente en este navegador.'));
+ // La configuración completa vive en su propia pantalla del menú.
  all('.side-link[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
  $('#libraryTabs').addEventListener('click',e=>{const filter=e.target.closest('[data-filter-query]');if(filter){state.search=filter.dataset.filterQuery.toLowerCase();$('#searchInput').value=filter.dataset.filterQuery;all('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='Canciones'));renderSongs();return}const b=e.target.closest('[data-tab]');if(!b)return;all('.tab').forEach(x=>x.classList.toggle('active',x===b));const tab=b.dataset.tab;if(tab==='Canciones'){renderSongs();return}const key=tab==='Álbumes'?'album':tab==='Artistas'?'artist':null;const vals=key?[...new Set(state.tracks.map(t=>t[key]))]:[];$('#songList').innerHTML=tab==='Carpetas'?'<div class="empty-state">Los archivos añadidos aparecen en Canciones.</div>':tab==='Listas de reproducción'?'<div class="empty-state">Las listas personalizadas estarán disponibles próximamente.</div>':vals.length?vals.map(v=>'<button class="collection-row" data-filter-query="'+esc(v)+'">'+esc(v)+' <span>Ver canciones ↗</span></button>').join(''):'<div class="empty-state">Todavía no hay elementos.</div>'});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){const a=b.dataset.action,id=b.dataset.id;if(a==='upload'){input.click();return}if(a==='play-track'){const i=state.tracks.findIndex(t=>String(t.id)===String(id));if(i>=0){if(i===state.index){showPlayer()}else playAt(i)}return}if(a==='track-menu'){openTrackMenu(id,b);return}if(a==='remove-queue'){state.queue=state.queue.filter(x=>String(x)!==String(id));renderQueue();saveSettings();return}}if(!e.target.closest('#trackMenu'))$('#trackMenu').classList.remove('show');if(innerWidth<=760&&!e.target.closest('#sidebar')&&!e.target.closest('#menuToggle'))hideSidebar()});
- $('#trackMenu').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=Number($('#trackMenu').dataset.index),t=state.tracks[i];if(!t)return;$('#trackMenu').classList.remove('show');const a=b.dataset.action;if(a==='playlist'){state.queue.push(t.id);renderQueue();saveSettings();toast('Añadida a la cola')}else if(a==='album'){setPage('library');state.search=t.album.toLowerCase();$('#searchInput').value=t.album;renderSongs()}else if(a==='artist'){setPage('library');state.search=t.artist.toLowerCase();$('#searchInput').value=t.artist;renderSongs()}else if(a==='equalizer'){showPlayer();$('#playerTools').classList.add('show')}else if(a==='sleep'){const n=Number(prompt('¿En cuántos minutos detenemos la música? (1–180)'));if(n>0&&n<=180){window.setTimeout(()=>audio.pause(),n*60000);toast('Temporizador configurado')} }else if(a==='hide'||a==='delete'){if(!confirm('Quitar esta canción de tu biblioteca MUSIC WAVE. El archivo original no se borrará del dispositivo.'))return;if(current()?.id===t.id){audio.pause();audio.removeAttribute('src');state.index=-1;document.body.classList.remove('has-track');hidePlayer()}state.tracks.splice(i,1);await db('readwrite','tracks',s=>s.delete(t.id));URL.revokeObjectURL(t.url);render();saveSettings();toast('Retirada de tu biblioteca')}else toast('Esta opción no está disponible. Usa las opciones compatibles del menú.')});
+ $('#trackMenu').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=Number($('#trackMenu').dataset.index),t=state.tracks[i];if(!t)return;$('#trackMenu').classList.remove('show');const a=b.dataset.action;if(a==='playlist'){state.queue.push(t.id);renderQueue();saveSettings();toast('Añadida a la cola')}else if(a==='album'){setPage('library');state.search=t.album.toLowerCase();$('#searchInput').value=t.album;renderSongs()}else if(a==='artist'){setPage('library');state.search=t.artist.toLowerCase();$('#searchInput').value=t.artist;renderSongs()}else if(a==='equalizer'){showPlayer();$('#playerTools').classList.add('show')}else if(a==='sleep'){const n=Number(prompt('¿En cuántos minutos detenemos la música? (1–180)'));if(n>0&&n<=180){window.setTimeout(()=>audio.pause(),n*60000);toast('Temporizador configurado')} }else if(a==='hide'){state.hiddenTracks.push(t);await db('readwrite','hiddenTracks',s=>s.put({id:t.id,title:t.title,artist:t.artist,album:t.album,duration:t.duration,blob:t.blob}));if(current()?.id===t.id){audio.pause();audio.removeAttribute('src');state.index=-1;document.body.classList.remove('has-track');hidePlayer()}state.tracks.splice(i,1);await db('readwrite','tracks',s=>s.delete(t.id));URL.revokeObjectURL(t.url);render();renderHidden();saveSettings();toast('Canción movida a Archivos ocultos')}else if(a==='delete'){if(!confirm('Quitar esta canción de tu biblioteca. El archivo original no se borrará del dispositivo.'))return;if(current()?.id===t.id){audio.pause();audio.removeAttribute('src');state.index=-1;document.body.classList.remove('has-track');hidePlayer()}state.tracks.splice(i,1);await db('readwrite','tracks',s=>s.delete(t.id));URL.revokeObjectURL(t.url);render();saveSettings();toast('Retirada de tu biblioteca')}else toast('Esta opción no está disponible. Usa las opciones compatibles del menú.')});
  // Panel de efectos integrado en el control ♧.
  $('#effectToggle').addEventListener('click',()=>{$('#playerTools').classList.toggle('show');$('#lyricsPanel').classList.remove('show')});
  $('#closeTools').addEventListener('click',()=>$('#playerTools').classList.remove('show'));
@@ -143,6 +217,70 @@
  function configureAudioFX(){if(!audioCtx)return;filter.type=state.effect==='crystal'?'highshelf':state.effect==='bass'?'lowshelf':state.effect==='ray'?'lowpass':'allpass';filter.frequency.value=state.effect==='crystal'?4200:state.effect==='bass'?125:state.effect==='ray'?700:1000;filter.gain.value=state.effect==='crystal'?5:state.effect==='bass'?9:0;filter.Q.value=state.effect==='bass'?.8:.7}
  function startAudioFX(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(!audioCtx){audioCtx=new C();source=audioCtx.createMediaElementSource(audio);filter=audioCtx.createBiquadFilter();analyser=audioCtx.createAnalyser();analyser.fftSize=128;source.connect(filter);filter.connect(analyser);analyser.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();configureAudioFX();const data=new Uint8Array(analyser.frequencyBinCount);const draw=()=>{if(!audioCtx)return;requestAnimationFrame(draw);analyser.getByteFrequencyData(data);let v=0;for(const n of data)v+=n;document.documentElement.style.setProperty('--beat',String(v/(data.length*255)))};if(!startAudioFX.running){startAudioFX.running=true;draw()}}catch(err){toast('Los efectos de audio no están disponibles en este navegador')}}
  audio.addEventListener('play',startAudioFX);
+
+ // MUSIC NOVA: biblioteca de videos y archivos ocultos persistentes.
+ const videoInput=$('#videoInput'),hiddenInput=$('#hiddenInput'),themeInput=$('#themeInput');
+ async function renderVideos(){if(!state.videos.length)$('#videoGrid').innerHTML='<div class="empty-state">Todavía no has guardado videos. Pulsa «Subir videos» para añadirlos.</div>';else $('#videoGrid').innerHTML=state.videos.map(v=>'<article class="video-card"><video controls playsinline preload="metadata" src="'+v.url+'"></video><div><b>'+esc(v.title)+'</b><button data-video-delete="'+v.id+'">Quitar</button></div></article>').join('')}
+ async function renderHidden(){const box=$('#hiddenList');if(!state.hiddenTracks.length){box.innerHTML='<div class="hidden-folder">▱</div><h3>No se encontraron archivos ocultos</h3><p>Las canciones que ocultes se guardarán aquí.</p>';return}box.innerHTML=state.hiddenTracks.map((t,i)=>'<div class="hidden-song"><span>♫</span><div><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small></div><button data-hidden-play="'+i+'">▶</button><button data-hidden-restore="'+i+'">Mostrar</button><button data-hidden-delete="'+i+'">×</button></div>').join('')}
+ async function addHiddenFiles(files){for(const f of [...files]){if(!(f.type.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|flac|opus)$/i.test(f.name)))continue;const t={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),title:f.name.replace(/\.[^.]+$/,''),artist:'Archivo oculto',album:'Archivos ocultos',duration:0,blob:f};state.hiddenTracks.push(t);await db('readwrite','hiddenTracks',s=>s.put(t))}renderHidden();toast('Archivos guardados en tu espacio oculto')}
+ async function addVideos(files){for(const f of [...files]){if(!f.type.startsWith('video/'))continue;const v={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),title:f.name,blob:f};await db('readwrite','videos',s=>s.put(v));state.videos.push({...v,url:URL.createObjectURL(f)})}renderVideos();toast('Videos guardados en este dispositivo')}
+ $('#addVideos').addEventListener('click',()=>videoInput.click());videoInput.addEventListener('change',e=>{addVideos(e.target.files);e.target.value=''});
+ $('#addHidden').addEventListener('click',()=>hiddenInput.click());hiddenInput.addEventListener('change',e=>{addHiddenFiles(e.target.files);e.target.value=''});
+ document.addEventListener('click',async e=>{const vd=e.target.closest('[data-video-delete]');if(vd){const id=vd.dataset.videoDelete;const v=state.videos.find(x=>String(x.id)===String(id));if(v)URL.revokeObjectURL(v.url);state.videos=state.videos.filter(x=>String(x.id)!==String(id));await db('readwrite','videos',s=>s.delete(id));renderVideos();return}
+ const hp=e.target.closest('[data-hidden-play]');if(hp){const t=state.hiddenTracks[Number(hp.dataset.hiddenPlay)];if(t){const u=URL.createObjectURL(t.blob);audio.src=u;audio.play().catch(()=>toast('No se pudo reproducir el archivo oculto'));showPlayer();$('#fullTitle').textContent=t.title;$('#fullArtist').textContent='Archivo oculto'}return}
+ const hr=e.target.closest('[data-hidden-restore]');if(hr){const i=Number(hr.dataset.hiddenRestore),t=state.hiddenTracks[i];if(t){state.tracks.push({...t,url:URL.createObjectURL(t.blob)});await saveTrack(t);state.hiddenTracks.splice(i,1);await db('readwrite','hiddenTracks',s=>s.delete(t.id));render();renderHidden();toast('Canción devuelta a Música')}return}
+ const hd=e.target.closest('[data-hidden-delete]');if(hd){const i=Number(hd.dataset.hiddenDelete),t=state.hiddenTracks[i];if(t&&confirm('Quitar este archivo del espacio oculto?')){state.hiddenTracks.splice(i,1);await db('readwrite','hiddenTracks',s=>s.delete(t.id));renderHidden()}return}});
+ // Temas: tarjetas previsualizables y fondos personalizados guardados localmente.
+ const themeData=[
+ {name:'Bosque',cat:'Natural',bg:'linear-gradient(135deg,#163b2d,#789b62 48%,#0b211c)'},
+ {name:'Costa',cat:'Natural',bg:'linear-gradient(145deg,#0c526b,#69c6c0 55%,#e6d7a5)'},
+ {name:'Atardecer',cat:'Natural',bg:'linear-gradient(145deg,#542c51,#df8058 55%,#f3c27a)'},
+ {name:'Galaxia',cat:'Espacio',bg:'radial-gradient(circle at 70% 25%,#8a62bb,#211c53 40%,#080d20 78%)'},
+ {name:'Nebulosa',cat:'Espacio',bg:'radial-gradient(circle at 30% 60%,#b04c8d,#27336e 45%,#090b19)'},
+ {name:'Ilustración',cat:'Dibujos',bg:'linear-gradient(135deg,#f5ad82,#b875aa 52%,#526f9e)'},
+ {name:'Animal',cat:'Animales',bg:'linear-gradient(135deg,#9a6c3e,#314b2b 55%,#101b16)'},
+ {name:'Dorado',cat:'Degradados',bg:'linear-gradient(135deg,#17120b,#916b32 55%,#e4c37f)'},
+ {name:'Violeta',cat:'Degradados',bg:'linear-gradient(135deg,#17102e,#7049a0 55%,#c17c9d)'},
+ {name:'Carbón',cat:'Degradados',bg:'linear-gradient(135deg,#050607,#292e31 55%,#080a0b)'}
+ ];
+ function applyTheme(bg){document.documentElement.style.setProperty('--user-theme',bg);document.body.classList.add('custom-theme');localStorage.setItem('music-nova-theme',bg);toast('Tema aplicado a toda la aplicación')}
+ function renderThemes(){const items=themeData.filter(t=>state.themeCategory==='Todas'||t.cat===state.themeCategory);$('#themeGrid').innerHTML=items.map(t=>'<button class="theme-card" data-theme="'+esc(t.name)+'" style="--theme-card:'+t.bg+'"><span>'+esc(t.name)+'</span><small>'+esc(t.cat)+'</small></button>').join('')+(localStorage.getItem('music-nova-custom-theme')?'<button class="theme-card custom-theme-card" data-theme="Mi foto"><span>Mi foto</span><small>Personalizado</small></button>':'')}
+ $('#themeCategories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;state.themeCategory=b.dataset.category;all('#themeCategories button').forEach(x=>x.classList.toggle('active',x===b));renderThemes()});
+ $('#themeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;const name=b.dataset.theme;if(state.themePreview===name){const item=themeData.find(x=>x.name===name);const bg=name==='Mi foto'?'url("'+localStorage.getItem('music-nova-custom-theme')+'") center/cover fixed':item.bg;applyTheme(bg)}else{state.themePreview=name;all('.theme-card').forEach(x=>x.classList.toggle('preview',x===b));toast('Vista previa: toca otra vez para aplicar')}})
+ $('#uploadTheme').addEventListener('click',()=>themeInput.click());themeInput.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('music-nova-custom-theme',reader.result);state.themePreview='Mi foto';renderThemes();toast('Foto guardada. Tócala para aplicarla.')}catch{toast('La foto es demasiado grande para el almacenamiento del navegador')}};reader.readAsDataURL(f);e.target.value=''});
+ const savedTheme=localStorage.getItem('music-nova-theme');if(savedTheme){document.documentElement.style.setProperty('--user-theme',savedTheme);document.body.classList.add('custom-theme')}
+ // Ecualizador Web Audio: cinco filtros, reverberación, volumen y panorama.
+ let eqFilters=[],masterGain=null,speakerGain=null,stereoPan=null,spacePanner=null,reverbNode=null,reverbWet=null,eqReady=false,eqEnabled=true;
+ const bandFreq=[60,230,910,3600,14000],bandTypes=['lowshelf','peaking','peaking','peaking','highshelf'];
+ function setupEQ(){if(!audioCtx||eqReady)return;eqFilters=bandFreq.map((f,i)=>{const n=audioCtx.createBiquadFilter();n.type=bandTypes[i];n.frequency.value=f;n.Q.value=i===0||i===4?.7:1;return n});for(let i=0;i<eqFilters.length-1;i++)eqFilters[i].connect(eqFilters[i+1]);masterGain=audioCtx.createGain();speakerGain=audioCtx.createGain();stereoPan=audioCtx.createStereoPanner();spacePanner=audioCtx.createPanner();spacePanner.panningModel='HRTF';spacePanner.distanceModel='inverse';spacePanner.positionZ.value=-1;eqFilters.at(-1).connect(masterGain);masterGain.connect(speakerGain);speakerGain.connect(stereoPan);stereoPan.connect(spacePanner);spacePanner.connect(audioCtx.destination);reverbNode=audioCtx.createConvolver();const len=audioCtx.sampleRate*2,imp=audioCtx.createBuffer(2,len,audioCtx.sampleRate);for(let ch=0;ch<2;ch++){const d=imp.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}reverbNode.buffer=imp;reverbWet=audioCtx.createGain();reverbWet.gain.value=0;eqFilters.at(-1).connect(reverbNode);reverbNode.connect(reverbWet);reverbWet.connect(audioCtx.destination);eqReady=true;applyEQValues()}
+ function applyEQValues(){if(!eqReady)return;const sliders=all('[data-band]');sliders.forEach((el,i)=>eqFilters[i].gain.value=eqEnabled?Number(el.value):0);masterGain.gain.value=Number($('#masterVolume').value)/100;speakerGain.gain.value=$('#speakerPower').checked?Number($('#speakerVolume').value)/100:0;stereoPan.pan.value=$('#balancePower').checked?Number($('#balanceRange').value)/100:0;spacePanner.positionX.value=$('#virtualizer').checked?.55:0;spacePanner.positionZ.value=$('#virtualizer').checked?-1.8:-1;reverbWet.gain.value=({'Ninguno':0,'Sala':.18,'Iglesia':.34,'Baño':.25,'Concierto':.28}[$('#reverbPreset').value]||0)}
+ function eqReadyNow(){if(audioCtx&&!eqReady)setupEQ();applyEQValues()}
+ $('#eqPower').addEventListener('change',e=>{eqEnabled=e.target.checked;eqReadyNow();toast(eqEnabled?'Ecualizador encendido':'Ecualizador apagado')});
+ all('[data-band]').forEach(x=>x.addEventListener('input',eqReadyNow));
+ $('#eqPreset').addEventListener('change',e=>{const presets={Normal:[0,0,0,0,0],Bajo:[7,5,1,-1,-2],Pop:[-1,3,5,3,-1],Rock:[5,3,-1,3,5],Clásica:[3,2,0,2,3],Jazz:[4,2,-1,2,4],Voz:[-3,1,5,4,0]};all('[data-band]').forEach((x,i)=>x.value=presets[e.target.value][i]);eqReadyNow()});
+ $('#editPreset').addEventListener('click',()=>{const name=prompt('Nombre para tu sonido personalizado:');if(name){const presets=JSON.parse(localStorage.getItem('nova-eq-presets')||'{}');presets[name]=all('[data-band]').map(x=>Number(x.value));localStorage.setItem('nova-eq-presets',JSON.stringify(presets));const o=document.createElement('option');o.textContent=name;$('#eqPreset').append(o);$('#eqPreset').value=name;toast('Preset creado')}})
+ $('#savePreset').addEventListener('click',()=>{const presets=JSON.parse(localStorage.getItem('nova-eq-presets')||'{}');presets[$('#eqPreset').value]=all('[data-band]').map(x=>Number(x.value));localStorage.setItem('nova-eq-presets',JSON.stringify(presets));toast('Ecualización guardada')});
+ $('#reverbPreset').addEventListener('change',eqReadyNow);['masterVolume','speakerVolume','balanceRange','virtualizer','speakerPower','balancePower'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='masterVolume')$('#volumeValue').textContent=$('#masterVolume').value+'%';eqReadyNow()}));
+ $('#bassKnob').addEventListener('input',e=>{const v=Number(e.target.value);$('#bassValue').textContent=v;const b=$('[data-band="0"]');b.value=(v-50)*.24;eqReadyNow()});
+ const oldFXStart=startAudioFX;
+ // Reconfigura la ruta de audio después de crear el contexto.
+ const setupAudioGraph=()=>{if(!audioCtx)return;if(!eqReady){try{source.disconnect();setupEQ();source.connect(eqFilters[0])}catch{}}};
+ audio.addEventListener('play',()=>{setTimeout(()=>{if(audioCtx)setupAudioGraph()},0)});
+ // Preferencias y controles del dispositivo.
+ const settingsDefaults={resumeOnConnect:false,pauseOnDisconnect:false,autoBluetooth:false,pauseBluetooth:false,headphoneControls:true,swipeTracks:true,shakeTracks:false,backgroundAudio:true,repeatTrack:false,seekControls:true,searchToQueue:false,newSongsOrder:'top',smartLimit:false,mediaControls:true,nightMode:true,tenBands:false,hiddenFolders:true,showDirectory:false,coverRotation:true,keepScreenOn:false,accentColor:'gold'};
+ function loadSettingsUI(){const saved=JSON.parse(localStorage.getItem('nova-settings')||'{}');state.settings={...settingsDefaults,...saved};all('[data-setting]').forEach(el=>{const v=state.settings[el.dataset.setting];if(el.type==='checkbox')el.checked=!!v;else if(v!==undefined)el.value=v});document.body.dataset.accent=state.settings.accentColor}
+ $('#settingsGroups').addEventListener('change',async e=>{const el=e.target.closest('[data-setting]');if(!el)return;const key=el.dataset.setting,value=el.type==='checkbox'?el.checked:el.value;state.settings[key]=value;localStorage.setItem('nova-settings',JSON.stringify(state.settings));if(key==='repeatTrack'){state.repeat=value;audio.loop=value;$('#fullRepeat').classList.toggle('active',value);saveSettings()}if(key==='keepScreenOn'){if(value&&navigator.wakeLock?.request){try{window.novaWake=await navigator.wakeLock.request('screen')}catch{toast('El navegador no permitió mantener la pantalla encendida')}}else if(window.novaWake){window.novaWake.release();window.novaWake=null}}if(key==='accentColor')document.body.dataset.accent=value;if(key==='autoBluetooth'||key==='pauseBluetooth'||key==='resumeOnConnect'||key==='pauseOnDisconnect')toast('Preferencia guardada. El navegador no permite controlar automáticamente el Bluetooth.');if(key==='tenBands')toast('El ecualizador disponible actualmente tiene cinco bandas')});
+ $('#removeDuplicates').addEventListener('click',async()=>{const seen=new Set(),dups=[];for(const t of state.tracks){const k=(t.title+'|'+t.artist).toLowerCase();if(seen.has(k))dups.push(t);else seen.add(k)}if(!dups.length){toast('No hay canciones duplicadas');return}if(!confirm('Se encontraron '+dups.length+' duplicados. ¿Quitarlos de la biblioteca?'))return;for(const t of dups){state.tracks=state.tracks.filter(x=>x.id!==t.id);await db('readwrite','tracks',s=>s.delete(t.id))}render();toast('Duplicados retirados')});
+ $('#settingsGroups').addEventListener('click',e=>{const a=e.target.closest('[data-setting]');if(a&&['autoBluetooth','pauseBluetooth','resumeOnConnect','pauseOnDisconnect'].includes(a.dataset.setting))toast('Solo se puede guardar la preferencia: el navegador no controla Bluetooth automáticamente')});
+ all('[data-back]').forEach(b=>b.addEventListener('click',()=>setPage('library')));
+ // Media session: botones de audífonos / pantalla de bloqueo compatibles.
+ if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>togglePlay());navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('nexttrack',()=>next());navigator.mediaSession.setActionHandler('previoustrack',()=>previous());navigator.mediaSession.setActionHandler('seekto',d=>{if(Number.isFinite(d.seekTime))audio.currentTime=d.seekTime})}catch{}}
+ // Agitar para cambiar canción: solo si el navegador autoriza el sensor.
+ let lastShake=0;window.addEventListener('devicemotion',e=>{if(!state.settings.shakeTracks)return;const a=e.accelerationIncludingGravity;if(!a)return;const mag=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);if(mag>42&&Date.now()-lastShake>1400){lastShake=Date.now();next()}});
+ // Aleatorio alterna entre selección activa y orden normal.
+ $('#mixAll').addEventListener('click',()=>{state.shuffle=!state.shuffle;$('#mixAll').classList.toggle('active',state.shuffle);$('#fullShuffle').classList.toggle('active',state.shuffle);saveSettings();toast(state.shuffle?'Mezcla activada: saltará entre canciones al azar':'Mezcla desactivada: orden normal')});
+ // Repetición queda vinculada al ajuste y al botón del reproductor.
+
  // Letras: consulta LRCLIB y ofrece una búsqueda externa si no existe coincidencia.
  $('#lyricsButton').addEventListener('click',async()=>{const t=current();if(!t)return;$('#lyricsPanel').classList.add('show');$('#playerTools').classList.remove('show');$('#lyricsContent').textContent='Buscando letras…';try{const params={track_name:t.title};if(t.artist&&t.artist!=='Archivo local')params.artist_name=t.artist;const q=new URLSearchParams(params);const r=await fetch('https://lrclib.net/api/search?'+q.toString());if(!r.ok)throw Error('sin resultados');const data=await r.json();const match=data.find(x=>x.plainLyrics||x.syncedLyrics);if(match){$('#lyricsContent').textContent=match.plainLyrics||match.syncedLyrics;return}}catch{}$('#lyricsContent').textContent='No encontramos la letra de esta canción en las fuentes disponibles. No saldrás de MUSIC WAVE.'});
  $('#closeLyrics').addEventListener('click',()=>$('#lyricsPanel').classList.remove('show'));
@@ -151,7 +289,7 @@
  overlay.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dy)>75&&dy>Math.abs(dx)){hidePlayer();return}if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)){if(dx<0)next();else previous()}},{passive:true});
  overlay.addEventListener('click',e=>{if(e.target===overlay)hidePlayer()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){hidePlayer();hideSidebar();$('#trackMenu').classList.remove('show');$('#playerTools').classList.remove('show');$('#lyricsPanel').classList.remove('show')}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchInput').focus()}});
- async function restore(){try{const d=await dbPromise;const all=await new Promise((resolve,reject)=>{const r=d.transaction('tracks').objectStore('tracks').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});state.tracks=all.map(x=>({...x,url:URL.createObjectURL(x.blob)}));const settings=await new Promise((resolve,reject)=>{const r=d.transaction('settings').objectStore('settings').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});const tx=d.transaction('settings'),s=tx.objectStore('settings');const [q,cur,rep,shuf,likes]=await Promise.all(['queue','current','repeat','shuffle','likes'].map(k=>new Promise(res=>{const r=s.get(k);r.onsuccess=()=>res(r.result)})));state.queue=q||[];state.repeat=false;state.shuffle=!!shuf;state.likes=new Set(likes||[]);audio.loop=state.repeat;$('#fullRepeat').classList.toggle('active',state.repeat);$('#fullShuffle').classList.toggle('active',state.shuffle);const idx=state.tracks.findIndex(t=>t.id===cur);if(idx>=0){state.index=idx;audio.src=state.tracks[idx].url;sync();audio.pause()}render()}catch(err){render();toast('No se pudo recuperar la biblioteca guardada')}} 
+ async function restore(){try{const d=await dbPromise;const all=await new Promise((resolve,reject)=>{const r=d.transaction('tracks').objectStore('tracks').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});state.tracks=all.map(x=>({...x,url:URL.createObjectURL(x.blob)}));const hidden=await new Promise(res=>{const r=d.transaction('hiddenTracks').objectStore('hiddenTracks').getAll();r.onsuccess=()=>res(r.result)});state.hiddenTracks=hidden||[];const vids=await new Promise(res=>{const r=d.transaction('videos').objectStore('videos').getAll();r.onsuccess=()=>res(r.result)});state.videos=(vids||[]).map(v=>({...v,url:URL.createObjectURL(v.blob)}));const settings=await new Promise((resolve,reject)=>{const r=d.transaction('settings').objectStore('settings').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});const tx=d.transaction('settings'),s=tx.objectStore('settings');const [q,cur,rep,shuf,likes]=await Promise.all(['queue','current','repeat','shuffle','likes'].map(k=>new Promise(res=>{const r=s.get(k);r.onsuccess=()=>res(r.result)})));state.queue=q||[];state.repeat=false;state.shuffle=!!shuf;state.likes=new Set(likes||[]);audio.loop=state.repeat;$('#fullRepeat').classList.toggle('active',state.repeat);$('#fullShuffle').classList.toggle('active',state.shuffle);const idx=state.tracks.findIndex(t=>t.id===cur);if(idx>=0){state.index=idx;audio.src=state.tracks[idx].url;sync();audio.pause()}render();renderVideos();renderHidden();loadSettingsUI()}catch(err){render();renderVideos();renderHidden();loadSettingsUI();toast('No se pudo recuperar la biblioteca guardada')}} 
  render();restore();
 })();
 </script>
