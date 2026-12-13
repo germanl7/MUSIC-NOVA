@@ -775,3 +775,98 @@ button:focus-visible, input:focus-visible, select:focus-visible {
  .search-suggestions {animation:none;}
  .search-suggestion {transition:none;}
 }
+
+
+/* BUSCADOR NEXORA — acabado limpio, sin contornos amarillos */
+.search {
+ position:relative;z-index:41;max-width:560px;height:54px;gap:12px;
+ padding:0 17px;border:1px solid #8da9ca30;border-radius:17px;
+ background:linear-gradient(110deg,#101a30ed,#151a35e8);
+ box-shadow:inset 0 1px #ffffff0b,0 8px 25px #03081725;
+ transition:border-color .22s,background .22s,box-shadow .22s,transform .22s;
+}
+.search:focus-within {
+ border-color:#62d7e88c;
+ background:linear-gradient(110deg,#12233bed,#19203ded);
+ box-shadow:inset 0 1px #ffffff12,0 0 0 3px #56d8e811,0 12px 32px #02081755,0 0 24px #39c8e512;
+}
+.search .search-icon {
+ display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;
+ border:1px solid #6dd7e52d;border-radius:10px;color:#8de8f0;
+ background:linear-gradient(145deg,#46d4e51c,#8276ff18);
+ font-size:22px;line-height:1;
+}
+.search input {
+ height:100%;padding:0;color:#f3f7ff;background:transparent;
+ font-size:13px;font-weight:500;letter-spacing:.1px;
+ outline:0!important;box-shadow:none!important;border:0!important;
+}
+.search input:focus,.search input:focus-visible {
+ outline:0!important;box-shadow:none!important;border:0!important;
+}
+.search input::placeholder { color:#8194b2;opacity:1; }
+.search-clear {
+ display:grid;width:27px;height:27px;flex:0 0 27px;place-items:center;
+ border:1px solid #8eb9d22b;border-radius:50%;color:#c9deee;
+ background:#ffffff0b;font-size:19px;line-height:1;cursor:pointer;
+ transition:all .18s;
+}
+.search-clear:hover { color:#fff;border-color:#65dce9a0;background:#51cfe51d;transform:rotate(90deg); }
+.search-clear[hidden] { display:none; }
+/* Reemplaza el foco amarillo global únicamente en el buscador. */
+.search:focus-within,.search:focus,.search:focus-visible {
+ outline:0!important;
+}
+.search-suggestions {
+ top:calc(100% + 12px);width:min(560px,calc(100vw - 40px));
+ padding:10px;border:1px solid #70c9e638;border-radius:19px;
+ background:linear-gradient(145deg,#0d192dfc,#121d37fc 58%,#171831fc);
+ box-shadow:0 25px 75px #020713d9,0 0 35px #36c6e51a,inset 0 1px #ffffff10;
+}
+.suggestion-heading {
+ display:flex;justify-content:space-between;align-items:center;
+ padding:9px 11px 12px;color:#85e3ed;font-size:9px;font-weight:800;letter-spacing:1.25px;
+}
+.suggestion-heading span:last-child { color:#8197b5;font-size:8px;letter-spacing:.8px; }
+.search-suggestion {
+ min-height:66px;padding:9px 10px;border-radius:13px;
+}
+.search-suggestion:hover,.search-suggestion:focus-visible {
+ border-color:#65dce936;
+ background:linear-gradient(100deg,#3dc8e51b,#7772f21b);
+ transform:translateX(0);
+ box-shadow:inset 3px 0 #65dce9;
+}
+.search-suggestion:focus-visible { outline:1px solid #69dce955;outline-offset:-2px; }
+.search-suggestion img { width:47px;height:47px;flex-basis:47px;border-radius:11px; }
+.suggestion-copy { gap:6px; }
+.suggestion-copy strong { color:#f5f8ff;font-size:12px;letter-spacing:.1px; }
+.suggestion-copy small { color:#91a7c4;font-size:10px; }
+.suggestion-play {
+ color:#86e9ef;border-color:#72dce94a;
+ background:linear-gradient(145deg,#42d5e51e,#8b76ff1c);
+ transition:transform .18s,box-shadow .18s;
+}
+.search-suggestion:hover .suggestion-play { transform:scale(1.08);box-shadow:0 0 17px #4bd5e52c; }
+.suggestion-foot {
+ padding:12px 10px 6px;color:#6f87a8;font-size:8px;letter-spacing:1.25px;
+}
+.search-empty {
+ display:flex;flex-direction:column;align-items:center;gap:8px;padding:25px 14px;
+}
+.search-empty .empty-search-icon {
+ display:grid;width:38px;height:38px;place-items:center;border:1px solid #69dce933;
+ border-radius:13px;color:#82e8ef;background:#42d2e511;font-size:25px;
+}
+.search-empty strong { color:#e8f4ff;font-size:12px; }
+.search-empty small { color:#91a5c0;font-size:10px; }
+@media(max-width:760px) {
+ .search {height:49px;gap:9px;padding:0 12px;border-radius:15px;}
+ .search .search-icon {width:27px;height:27px;flex-basis:27px;font-size:20px;}
+ .search input {font-size:12px;}
+ .search-suggestions {top:calc(100% + 9px);width:auto;left:0;right:0;padding:8px;border-radius:16px;}
+ .search-suggestion img {width:42px;height:42px;flex-basis:42px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .search,.search-clear,.suggestion-play {transition:none;}
+}
