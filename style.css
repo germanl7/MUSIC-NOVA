@@ -158,3 +158,9 @@ body[data-accent="copper"]{--gold:#b77c4c;--gold2:#e5a477}
 .eq-bands.ten-band b{font-size:9px;white-space:nowrap}
 @media(max-width:760px){.side-nav{max-height:calc(100dvh - 115px);overflow-y:auto;overscroll-behavior:contain}.eq-bands.ten-band{gap:1px}.eq-bands.ten-band input{width:14px;height:112px}.eq-bands.ten-band b{font-size:8px}}
 .cover-static .record-ring{animation:none!important}
+
+body.light-mode{background:#e9e4d8;color:#25231e;--line:#00000018;--muted:#625e55}
+body.light-mode .main-area{color:#25231e}
+body.light-mode .eq-panel,body.light-mode .settings-group,body.light-mode .queue-panel,body.light-mode .video-card{background:#f4f0e7;color:#25231e;border-color:#c7b991}
+body.light-mode .setting-row b,body.light-mode .eq-section-row,body.light-mode .eq-title h2{color:#30291e}
+body.light-mode .side-link{color:#dad6cb}
