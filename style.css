@@ -273,3 +273,83 @@ body.light-mode .side-link{color:#dad6cb}
   .mobile-dock-link span{font-size:17px}
   .mini-player{bottom:calc(66px + env(safe-area-inset-bottom));height:58px}
 }
+
+/* MUSIC NOVA — identidad monocromática y fondos inmersivos */
+:root{--bg:#050505;--panel:#0b0b0b;--panel2:#111;--line:#ffffff20;--muted:#a1a1a1;--white:#fff;--gold:#f2f2f2;--gold2:#fff;--mint:#d8d8d8}
+html,body{background:#050505!important;color:#f5f5f5}
+body.light-mode{background:#050505!important;color:#f5f5f5!important;--line:#ffffff20;--muted:#a1a1a1}
+body.light-mode .main-area,body.light-mode .eq-panel,body.light-mode .settings-group,body.light-mode .queue-panel,body.light-mode .video-card{background:transparent!important;color:#fff!important;border-color:#ffffff20}
+body.light-mode .setting-row b,body.light-mode .eq-section-row,body.light-mode .eq-title h2{color:#fff!important}
+.top-brand b,.side-brand b,.side-link.active span,.side-link.active,.eq-title small,.eq-section-row output,.eq-bands b,.eq-knobs label,.theme-help,.setting-action{color:#fff!important}
+.brand-icon{background:#f2f2f2!important;color:#050505!important;box-shadow:none!important}
+.side-link:hover,.side-link.active{background:#ffffff12!important;box-shadow:inset 2px 0 #fff!important}
+.gold-button,.add-library-button,.back-button,.eq-preset-row button,.hidden-song button,.video-card button,.setting-row select,.eq-preset-row select,.eq-section-row select,.setting-action{background:#111!important;color:#fff!important;border-color:#ffffff45!important}
+.gold-button:hover,.add-library-button:hover,.eq-preset-row button:hover{background:#252525!important}
+.mix-button.active{filter:none;text-shadow:0 0 12px #fff;box-shadow:0 0 20px #ffffff20;border-color:#fff}
+.mobile-dock{background:#050505f5!important;border-top-color:#ffffff22!important}
+.mobile-dock-link{color:#a5a5a5!important}
+.mobile-dock-link.active{color:#fff!important;background:#ffffff12!important}
+.eq-panel,.settings-group,.queue-panel,.video-card,.hidden-empty{background:linear-gradient(145deg,#111,#080808)!important;border:1px solid #ffffff24!important;box-shadow:0 16px 44px #0008}
+.eq-panel{padding:clamp(16px,3vw,25px)}
+.eq-title{padding-bottom:17px;border-bottom:1px solid #ffffff18}
+.eq-title small{font-size:10px;letter-spacing:2.5px}
+.eq-title h2{font-size:clamp(25px,4vw,32px);color:#fff}
+.eq-preset-row{align-items:center}
+.eq-preset-row select,.eq-section-row select{background:#090909!important;color:#fff!important;border:1px solid #ffffff30!important}
+.eq-preset-row button{width:42px;height:42px;border:1px solid #ffffff35!important;border-radius:11px;font-size:19px}
+#eqReset{font-size:21px}
+#eqControls{transition:opacity .2s,filter .2s}
+#eqControls.eq-locked{opacity:.38;filter:grayscale(1);user-select:none}
+#eqControls input:disabled,#eqControls select:disabled,#eqControls button:disabled{cursor:not-allowed!important;pointer-events:none!important}
+#eqControls button:disabled{opacity:.45}
+.eq-bands input,.eq-knobs input,.eq-long,.balance-row input{accent-color:#fff!important}
+.eq-bands{border-bottom-color:#ffffff20}
+.eq-bands small,.setting-row small,.theme-help{color:#a1a1a1!important}
+.eq-section-row{border-top:1px solid #ffffff12;padding-top:14px}
+.eq-knobs label{color:#eee}
+.theme-categories button{background:#111!important;color:#ccc!important;border-color:#ffffff22!important}
+.theme-categories button.active{background:#fff!important;color:#050505!important;border-color:#fff!important}
+.theme-card{min-height:155px;border:1px solid #ffffff28!important;box-shadow:inset 0 -80px 60px #0009,0 12px 30px #0005!important;transition:transform .22s,border-color .22s,filter .22s}
+.theme-card:hover{transform:translateY(-3px);filter:saturate(1.15)}
+.theme-card.preview{outline:2px solid #fff!important;outline-offset:3px}
+.hidden-empty{border-style:dashed!important}
+.hidden-folder,.hidden-song>span,.hidden-song button{color:#fff!important}
+.settings-group h3{color:#fff!important}
+.setting-row input[type=checkbox]{accent-color:#fff!important}
+.setting-row select{background:#0b0b0b!important;color:#fff!important;border-color:#ffffff30!important}
+body.custom-theme{background:#050505!important}
+body.custom-theme::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.43),rgba(0,0,0,.58)),var(--user-theme);background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;transform:translateZ(0)}
+body.custom-theme .app-shell{position:relative;z-index:1;background:transparent!important}
+body.custom-theme .sidebar{background:rgba(4,6,9,.76)!important;backdrop-filter:blur(22px)}
+body.custom-theme .topbar,body.custom-theme .main-area,body.custom-theme .page{background:transparent!important}
+body.custom-theme .eq-panel,body.custom-theme .settings-group,body.custom-theme .queue-panel,body.custom-theme .video-card,body.custom-theme .hidden-empty{background:rgba(5,7,10,.72)!important;backdrop-filter:blur(16px)}
+body.custom-theme .song-row,body.custom-theme .track-header{background:rgba(0,0,0,.12)}
+body.custom-theme .mobile-dock{background:rgba(3,4,7,.83)!important;backdrop-filter:blur(24px)}
+body.subpage-open .mobile-dock{display:none!important}
+@media(max-width:760px){
+ body.subpage-open .main-area{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+ body.has-track.subpage-open .main-area{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+ body.subpage-open .mini-player{bottom:calc(9px + env(safe-area-inset-bottom))}
+ .eq-panel{padding:16px 13px}
+ .eq-title h2{font-size:26px}
+ .eq-preset-row{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px 40px;gap:7px;margin:16px 0}
+ .eq-preset-row select{min-width:0;width:100%;height:42px;padding:0 8px;font-size:12px}
+ .eq-preset-row button{width:40px;height:42px}
+ .eq-bands{height:185px;gap:4px}
+ .eq-bands input{height:126px}
+ .eq-bands.ten-band input{height:108px}
+ .eq-section-row{font-size:12px}
+ .eq-knobs{grid-template-columns:1fr 1fr;gap:12px}
+ .theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .theme-card{min-height:130px}
+ .setting-row{padding:10px 0}
+ .setting-row select{max-width:118px}
+}
+@media(max-width:390px){
+ .eq-preset-row{grid-template-columns:minmax(0,1fr) 36px 36px 36px;gap:5px}
+ .eq-preset-row button{width:36px}
+ .eq-bands.ten-band{gap:1px}
+ .eq-bands.ten-band input{width:12px;height:100px}
+ .eq-bands.ten-band b{font-size:7px}
+ .theme-card{min-height:116px}
+}
