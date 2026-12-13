@@ -608,3 +608,68 @@ body.library-home-active.has-track .mini-player{display:grid!important}
   body.library-home-active.has-track .mini-controls .mini-play{width:31px!important;min-width:31px!important;height:31px!important}
   body.library-home-active.has-track .mini-controls .expand-button{width:18px!important;min-width:18px!important}
 }
+
+
+/* MUSIC NOVA — biblioteca principal ordenada para móvil */
+.mix-button{
+  min-width:58px!important;
+  min-height:42px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  padding:6px 10px!important;
+  border:1px solid #ffffff25!important;
+  border-radius:12px!important;
+  background:#ffffff0a!important;
+}
+.mix-button>span:first-child{width:auto!important;flex:0 0 auto!important;font-size:21px!important;line-height:1!important}
+.mix-button small{font-size:11px!important;font-weight:800!important;color:#fff!important}
+@media(max-width:760px){
+  #page-library{padding-top:13px!important}
+  #page-library .tabs{margin-top:0!important;margin-bottom:13px!important;padding-bottom:2px!important}
+  #page-library .library-toolbar{
+    display:grid!important;
+    grid-template-columns:58px minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:8px!important;
+    margin:10px 0 13px!important;
+  }
+  #page-library .mix-button{width:58px!important;min-width:58px!important;height:42px!important}
+  #page-library .toolbar-actions{
+    width:100%!important;
+    min-width:0!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 36px 36px!important;
+    gap:6px!important;
+  }
+  #page-library .toolbar-actions .snaptube-import-button{
+    width:100%!important;
+    min-width:0!important;
+    min-height:42px!important;
+    height:42px!important;
+    justify-content:center!important;
+    padding:0 8px!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  #page-library .toolbar-actions .icon-button{
+    width:36px!important;
+    min-width:36px!important;
+    height:42px!important;
+  }
+  #page-library .track-header{margin-top:2px!important;padding-left:5px!important;padding-right:5px!important}
+  #page-library .song-list{width:100%!important;min-width:0!important}
+  #page-library .song-row{width:100%!important;min-width:0!important}
+  #page-library .song-info{min-width:0!important}
+  #page-library .song-info b,#page-library .song-info small{max-width:100%!important}
+}
+@media(max-width:360px){
+  #page-library .library-toolbar{grid-template-columns:52px minmax(0,1fr)!important;gap:6px!important}
+  #page-library .mix-button{width:52px!important;min-width:52px!important;padding:5px!important}
+  #page-library .toolbar-actions{grid-template-columns:minmax(0,1fr) 32px 32px!important;gap:4px!important}
+  #page-library .toolbar-actions .icon-button{width:32px!important;min-width:32px!important}
+  #page-library .toolbar-actions .snaptube-import-button{font-size:9px!important;padding:0 5px!important}
+}
