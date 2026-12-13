@@ -45,7 +45,7 @@ main{grid-column:2;max-width:1600px;width:100%;margin:auto;padding:26px clamp(20
 <header class="topbar"><div class="mobile-brand"><span class="brand-mark">♫</span>NEXORA</div><label class="search"><span>⌕</span><input id="search" placeholder="Busca canciones, artistas o álbumes..." autocomplete="off"></label><div class="top-actions"><button class="icon-btn" aria-label="Notificaciones">♧</button><div class="profile">NX</div></div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow">TU UNIVERSO SONORO</div><h1>Encuentra tu<br><em>propio ritmo.</em></h1><p>Un espacio para descubrir sonidos, explorar nuevos artistas y dejar que la música acompañe cada momento.</p><div class="hero-buttons"><button class="primary" id="heroPlay">▶ &nbsp; Escuchar ahora</button><button class="secondary" id="exploreBtn">Explorar música</button></div></div><div class="hero-art"><div class="hero-disc">NEXORA</div></div></section>
 <section class="sound-stage" aria-label="Experiencia musical">
-<div class="visual-card"><div class="visual-top"><strong>El pulso de tu música</strong><span class="live-tag">AUDIO EN VIVO</span></div><canvas id="visualizer" aria-label="Visualizador de audio"></canvas><div class="visual-meta"><span id="visualTrack">NEXORA SOUND ENGINE</span><span>FRECUENCIA · <span id="visualState">EN ESPERA</span></span></div></div>
+<div class="visual-card"><div class="visual-top"><strong>El pulso de tu música</strong><span class="live-tag">VISUALIZADOR ACTIVO</span></div><canvas id="visualizer" aria-label="Visualizador de audio"></canvas><div class="visual-meta"><span id="visualTrack">NEXORA SOUND ENGINE</span><span>FRECUENCIA · <span id="visualState">EN ESPERA</span></span></div></div>
 <div class="queue-card"><div class="queue-top"><strong>Tu siguiente sonido</strong><span class="queue-count" id="queueCount">0 pistas</span></div><div class="queue-items" id="queueItems"></div><div class="queue-add"><select id="queueSelect" aria-label="Seleccionar canción"></select><button id="queueAdd">＋ Añadir</button></div></div>
 </section>
 <section class="section"><div class="section-head"><div><h2>Tu zona de escucha</h2><p>Vuelve rápido a lo que te gusta.</p></div><button class="text-link" data-jump="biblioteca">Ver biblioteca ↗</button></div><div class="quick-grid" id="quickGrid"></div></section>
@@ -104,7 +104,7 @@ $('#volume').oninput=e=>audio.volume=Number(e.target.value);audio.volume=.7;audi
 $('#search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();const found=tracks.filter(t=>(t.title+' '+t.artist+' '+t.album+' '+t.genre).toLowerCase().includes(q));renderTracks(found);if(q)$('#tendencias').scrollIntoView({behavior:'smooth',block:'nearest'})});
 
 /* Cola personal y visualizador reactivo */
-let playQueue=tracks.map(t=>t.id),recentTracks=[];
+let playQueue=[],recentTracks=[];
 function renderQueue(){
  const items=playQueue.map((id,i)=>tracks.find(t=>t.id===id)).filter(Boolean);
  $('#queueCount').textContent=items.length+' pistas';
