@@ -1031,3 +1031,186 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 @media(prefers-reduced-motion:reduce) {
  .hero-audio-card .sound-wave i {animation:none;}
 }
+
+
+/* =========================================================
+   NEXORA ORB INTERACTIONS — sistema de efectos para TODOS
+   los botones, conservando el comportamiento de cada control.
+   ========================================================= */
+button {
+  -webkit-tap-highlight-color:transparent;
+  transform:translateZ(0);
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .3s cubic-bezier(.2,.8,.2,1),
+    border-color .25s ease,
+    filter .25s ease,
+    color .25s ease,
+    background-color .25s ease;
+}
+button:not(:disabled):hover {
+  filter:brightness(1.09) saturate(1.08);
+}
+button:not(:disabled):active {
+  transform:scale(.965) translateY(1px);
+  filter:brightness(1.14);
+}
+button:focus-visible {
+  outline:2px solid #75e8d6!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 5px #55dfcb20,0 0 22px #55dfcb26!important;
+}
+/* Navegación lateral: cápsulas de cristal con aura turquesa */
+.nav button {
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid transparent;
+  border-radius:13px;
+}
+.nav button::after {
+  content:"";position:absolute;inset:1px;border-radius:11px;
+  background:linear-gradient(110deg,#76eed31c,transparent 45%,#7bbcff12);
+  opacity:0;pointer-events:none;transition:opacity .28s ease;
+}
+.nav button:hover::after,.nav button.active::after {opacity:1;}
+.nav button:hover {
+  transform:translateX(4px);
+  border-color:#72dfd33d;
+  background:linear-gradient(100deg,#3bd7bd20,#8b9eff10);
+  box-shadow:0 8px 24px #020b1c55,0 0 20px #4be1c51b,inset 0 1px #ffffff12;
+}
+.nav button.active {
+  border-color:#72dfd34d;
+  background:linear-gradient(100deg,#3bd7bd28,#8b9eff14);
+  box-shadow:inset 3px 0 #76e8d2,0 8px 24px #020b1c66,0 0 22px #4be1c51c;
+}
+.nav button .nav-ico {
+  display:grid;place-items:center;width:29px;height:29px;border-radius:9px;
+  color:#a4c8d5;background:#ffffff08;
+  transition:color .25s,background .25s,transform .35s,box-shadow .25s;
+}
+.nav button:hover .nav-ico,.nav button.active .nav-ico {
+  color:#9ff6e2;background:#60e4ca20;
+  box-shadow:inset 0 0 0 1px #76e8d22b,0 0 15px #4be1c51a;
+  transform:scale(1.06);
+}
+/* CTA de biblioteca y botones principales: esfera luminosa */
+.upgrade button,.hero-buttons .primary,.hero-buttons .secondary,
+.queue-add button,.fx-button {
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #8ce9d36b;
+  box-shadow:inset 0 1px #ffffff30,0 8px 24px #020b1c55,0 0 18px #54d9c51a;
+}
+.upgrade button {
+  color:#062b28;
+  background:radial-gradient(circle at 50% 0%,#d0fff0 0%,transparent 70%),linear-gradient(120deg,#79e8cf,#8ad9e9);
+  border-radius:12px;font-weight:800;
+}
+.upgrade button:hover,.hero-buttons .primary:hover,.queue-add button:hover,.fx-button:hover {
+  transform:translateY(-3px);
+  box-shadow:inset 0 1px #ffffff66,0 14px 32px #020b1c77,0 0 28px #58e3d044;
+}
+.hero-buttons .primary {
+  color:#062b28;
+  background:radial-gradient(ellipse at 50% 0%,#e0fff4 0%,transparent 75%),linear-gradient(120deg,#79e8cf,#a6e9d9);
+}
+.hero-buttons .secondary {
+  border-color:#87dcd05a;
+  background:linear-gradient(120deg,#ffffff12,#6edfc90d);
+  box-shadow:inset 0 1px #ffffff18,0 8px 24px #020b1c44;
+}
+.hero-buttons .secondary:hover {
+  border-color:#91f0dfc4;background:linear-gradient(120deg,#55dec22b,#7abaff18);
+  box-shadow:0 12px 30px #020b1c66,0 0 25px #58e3d02e;
+}
+/* Brillo diagonal tipo metal pulido */
+.upgrade button::after,.hero-buttons button::after,.queue-add button::after,
+.fx-button::after,.icon-btn::after,.search-clear::after {
+  content:"";position:absolute;top:-40%;left:-125%;width:48%;height:180%;
+  transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,#ffffff5c,transparent);
+  pointer-events:none;transition:left .65s cubic-bezier(.16,1,.3,1);
+}
+.upgrade button:hover::after,.hero-buttons button:hover::after,
+.queue-add button:hover::after,.fx-button:hover::after,
+.icon-btn:hover::after,.search-clear:hover::after {left:145%;}
+/* Acciones pequeñas, iconos y controles de reproducción */
+.icon-btn,.search-clear,.control,.like,.queue-item button {
+  position:relative;isolation:isolate;
+  border:1px solid #8eddd33b;
+  box-shadow:inset 0 1px #ffffff10,0 5px 16px #020b1c33;
+}
+.icon-btn:hover,.search-clear:hover,.control:hover,.like:hover,.queue-item button:hover {
+  transform:translateY(-2px) scale(1.04);
+  border-color:#7de8d3a6;
+  color:#a9f8e6;
+  background:linear-gradient(145deg,#55ddc52b,#77aaff1b);
+  box-shadow:inset 0 1px #ffffff24,0 8px 22px #020b1c66,0 0 18px #4ce0c52b;
+}
+.control.main-play {
+  color:#062b28;
+  border:1px solid #a7f5df;
+  background:radial-gradient(circle at 35% 20%,#e4fff6,#8cebd4 58%,#6cc9d7);
+  box-shadow:inset 0 1px #ffffffb0,0 7px 22px #52dcb95c,0 0 22px #52dcb938;
+}
+.control.main-play:hover {
+  color:#062b28;transform:scale(1.1);
+  box-shadow:inset 0 1px #ffffffc9,0 10px 30px #52dcb977,0 0 32px #52dcb966;
+}
+/* Tarjetas que también son botones */
+.quick,.album {
+  position:relative;isolation:isolate;
+  border:1px solid #9cc9d21b;
+  box-shadow:inset 0 1px #ffffff0b,0 8px 24px #02081722;
+}
+.quick:hover,.album:hover {
+  transform:translateY(-5px);
+  border-color:#7be4d45c;
+  background:linear-gradient(145deg,#ffffff19,#5bdcc50c);
+  box-shadow:inset 0 1px #ffffff20,0 16px 34px #02081777,0 0 22px #4bdcc51a;
+}
+.quick-play {
+  border:1px solid #8ae8d65c;
+  background:radial-gradient(circle at 35% 25%,#aaf8e7,#50cdb8);
+  color:#07332c;
+  box-shadow:0 0 18px #51dec04a,inset 0 1px #ffffff99;
+}
+.quick:hover .quick-play {transform:scale(1.1);box-shadow:0 0 24px #51dec080;}
+/* Géneros: se conserva su color individual y se añade profundidad */
+.genre {
+  border:1px solid #ffffff22;
+  box-shadow:inset 0 1px #ffffff30,0 10px 24px #02081744;
+}
+.genre:hover {
+  transform:translateY(-5px) scale(1.015);
+  filter:brightness(1.12) saturate(1.14);
+  box-shadow:inset 0 1px #ffffff55,0 16px 32px #02081766,0 0 24px #7b9eff2a;
+}
+/* Enlaces de acción con respuesta sutil */
+.text-link {
+  position:relative;
+  transition:color .2s,transform .2s,text-shadow .2s;
+}
+.text-link:hover {
+  color:#a4f5e3;text-shadow:0 0 15px #63e5d25c;transform:translateX(3px);
+}
+/* Sugerencias del buscador y acciones secundarias */
+.search-suggestion:hover {
+  box-shadow:inset 3px 0 #78e8d5,0 7px 20px #020b1c44;
+}
+.fx-button.active {
+  border-color:#80f0d7;
+  box-shadow:inset 0 1px #ffffff45,0 0 0 2px #55dfc51a,0 0 24px #55dfc544;
+}
+button:disabled:hover {transform:none;filter:none;box-shadow:none;}
+@media(max-width:760px) {
+ .nav button:hover {transform:translateY(-2px);}
+ .nav button.active {box-shadow:inset 0 2px #76e8d2,0 5px 16px #020b1c55;}
+ .hero-buttons button:hover {transform:translateY(-2px);}
+}
+@media(prefers-reduced-motion:reduce) {
+ button,.nav button::after,.nav button .nav-ico,
+ .upgrade button::after,.hero-buttons button::after,
+ .queue-add button::after,.fx-button::after,.icon-btn::after,
+ .search-clear::after {transition:none!important;}
+ button:not(:disabled):hover,button:not(:disabled):active {transform:none!important;}
+}
