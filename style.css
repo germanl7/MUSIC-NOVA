@@ -428,3 +428,19 @@ body.subpage-open .mobile-dock{display:none!important}
  .video-grid,.theme-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-height:690px) and (max-width:760px){.mini-player{bottom:calc(7px + env(safe-area-inset-bottom))!important;height:58px!important}}
+
+/* MUSIC NOVA — canciones ocultas dentro de Ajustes */
+.hidden-settings-group h3{display:flex;align-items:center;gap:9px}
+#hiddenSettingsCount{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 7px;border:1px solid #ffffff35;border-radius:20px;font-size:10px;color:#fff}
+.hidden-settings-help{margin:0 0 12px;color:#999;font-size:11px;line-height:1.5}
+.hidden-settings-list{display:grid;gap:7px}
+.hidden-settings-empty{padding:15px 12px;border:1px dashed #ffffff25;border-radius:11px;color:#999;font-size:11px;text-align:center}
+.hidden-settings-item{display:grid;grid-template-columns:34px minmax(0,1fr) auto 30px;align-items:center;gap:8px;padding:9px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff06}
+.hidden-settings-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#ffffff12;color:#fff;font-size:16px}
+.hidden-settings-info{display:grid;min-width:0;gap:3px}
+.hidden-settings-info b,.hidden-settings-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hidden-settings-info b{font-size:11px;color:#fff}
+.hidden-settings-info small{font-size:9px;color:#999}
+.hidden-settings-item button{min-height:32px;padding:0 9px;border:1px solid #ffffff35;border-radius:8px;background:#151515;color:#fff;font-size:10px;white-space:nowrap}
+.hidden-settings-item button.hidden-remove{width:30px;padding:0;font-size:17px;color:#bbb}
+@media(max-width:390px){.hidden-settings-item{grid-template-columns:30px minmax(0,1fr) auto 27px;gap:6px;padding:7px}.hidden-settings-icon{width:29px;height:29px}.hidden-settings-item button{padding:0 7px;font-size:9px}.hidden-settings-item button.hidden-remove{width:27px}}
