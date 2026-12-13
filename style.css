@@ -496,3 +496,115 @@ body:not(.library-home-active) .mini-player{display:none!important}
 body.library-home-active.has-track .mini-player{display:grid!important}
 .install-app-link{display:flex!important;flex:0 0 48px;min-height:48px;margin:0 0 18px!important;padding:0 13px!important;border:1px solid #ffffff45!important;background:#ffffff12!important;color:#fff!important;font-weight:800!important;letter-spacing:.35px}
 .install-app-link.install-ready{background:#ffffff22!important;border-color:#fff!important;box-shadow:0 0 18px #ffffff18}
+
+
+/* MUSIC NOVA — reproductor móvil compacto y bien distribuido */
+@media(max-width:760px){
+  body.library-home-active.has-track .mini-player{
+    left:9px!important;
+    right:9px!important;
+    bottom:calc(9px + env(safe-area-inset-bottom))!important;
+    width:auto!important;
+    min-width:0!important;
+    height:74px!important;
+    min-height:74px!important;
+    padding:8px 9px!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    column-gap:7px!important;
+    row-gap:0!important;
+    border-radius:15px!important;
+    overflow:hidden!important;
+  }
+  body.library-home-active.has-track .mini-track{
+    min-width:0!important;
+    width:100%!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    overflow:hidden!important;
+  }
+  body.library-home-active.has-track .mini-cover{
+    width:44px!important;
+    height:44px!important;
+    flex:0 0 44px!important;
+    border-radius:9px!important;
+  }
+  body.library-home-active.has-track .mini-copy{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    width:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    gap:4px!important;
+    overflow:hidden!important;
+  }
+  body.library-home-active.has-track .mini-copy b{
+    display:-webkit-box!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    -webkit-box-orient:vertical!important;
+    -webkit-line-clamp:2!important;
+    line-height:1.15!important;
+    font-size:10px!important;
+  }
+  body.library-home-active.has-track .mini-copy small{
+    display:block!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+    font-size:9px!important;
+    line-height:1.1!important;
+  }
+  body.library-home-active.has-track .mini-progress{display:none!important}
+  body.library-home-active.has-track .mini-controls{
+    flex:0 0 auto!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:0!important;
+    min-width:0!important;
+    white-space:nowrap!important;
+  }
+  body.library-home-active.has-track .mini-controls button{
+    display:grid!important;
+    place-items:center!important;
+    width:25px!important;
+    min-width:25px!important;
+    height:38px!important;
+    padding:0!important;
+    font-size:10px!important;
+  }
+  body.library-home-active.has-track .mini-controls .mini-play{
+    width:34px!important;
+    min-width:34px!important;
+    height:34px!important;
+    border-radius:50%!important;
+    font-size:12px!important;
+  }
+  body.library-home-active.has-track .mini-controls .expand-button{
+    display:grid!important;
+    width:21px!important;
+    min-width:21px!important;
+    margin:0!important;
+    font-size:17px!important;
+  }
+  body.library-home-active.has-track .main-area{
+    padding-bottom:calc(105px + env(safe-area-inset-bottom))!important;
+  }
+}
+@media(max-width:360px){
+  body.library-home-active.has-track .mini-player{
+    left:6px!important;right:6px!important;padding-left:7px!important;padding-right:6px!important;column-gap:4px!important;
+  }
+  body.library-home-active.has-track .mini-cover{width:39px!important;height:39px!important;flex-basis:39px!important}
+  body.library-home-active.has-track .mini-track{gap:6px!important}
+  body.library-home-active.has-track .mini-controls button{width:22px!important;min-width:22px!important}
+  body.library-home-active.has-track .mini-controls .mini-play{width:31px!important;min-width:31px!important;height:31px!important}
+  body.library-home-active.has-track .mini-controls .expand-button{width:18px!important;min-width:18px!important}
+}
