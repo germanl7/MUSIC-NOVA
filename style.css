@@ -1364,3 +1364,92 @@ body {
   .sidebar { background:#09090bf7; }
   .player { background:#09090bf7; }
 }
+
+
+/* NEXORA — ACENTO CHAMPAGNE SOBRE NEGRO: elimina tonos azules y cian */
+:root {
+  --accent:#d8bd82;
+  --accent-soft:#f0dfb8;
+  --accent-dim:#a88b56;
+}
+/* El fondo permanece negro; el acento pasa a champagne/dorado suave. */
+body {
+  background:
+    radial-gradient(ellipse at 50% -18%,#b99a5b12 0%,transparent 48%),
+    linear-gradient(180deg,#080809 0%,#050506 58%,#080809 100%) !important;
+}
+.ambient {
+  background:
+    radial-gradient(ellipse at 18% 12%,#ffffff08,transparent 34%),
+    radial-gradient(ellipse at 85% 38%,#c6a76b0b,transparent 36%) !important;
+}
+.brand-mark {
+  color:#f0dfb8 !important;
+  border-color:#d8bd8240 !important;
+  background:linear-gradient(145deg,#332b1d,#17140f) !important;
+  box-shadow:0 0 24px #d8bd8215,inset 0 1px #ffffff16 !important;
+}
+.nav button.active { box-shadow:inset 2px 0 #d8bd82,0 8px 24px #00000035 !important; }
+.search:focus-within {
+  border-color:#d8bd8278 !important;
+  box-shadow:inset 0 1px #ffffff10,0 0 0 3px #d8bd8210,0 12px 32px #00000070 !important;
+}
+.search .search-icon,.suggestion-heading { color:#e4ce9c !important; }
+.search .search-icon { border-color:#d8bd8230 !important;background:#d8bd820d !important; }
+.search-suggestion:hover,.search-suggestion:focus-visible {
+  border-color:#d8bd8240 !important;background:#d8bd820d !important;
+  box-shadow:inset 3px 0 #d8bd82 !important;
+}
+.suggestion-play {
+  color:#f0dfb8 !important;border-color:#d8bd8245 !important;background:#d8bd8210 !important;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 78% 42%,#d8bd820c 0%,transparent 36%),
+    radial-gradient(ellipse at 96% 8%,#ffffff08 0%,transparent 34%),
+    linear-gradient(112deg,#111113 0%,#09090c 58%,#15130f 100%) !important;
+}
+.hero-kicker { color:#e1d2ad !important;border-color:#d8bd8238 !important;background:#1c1912bd !important; }
+.hero-kicker-dot,.hero-footnote span,.audio-live-dot { background:#d8bd82 !important;box-shadow:0 0 14px #d8bd8288 !important; }
+.hero h1 em {
+  color:#e6d2a5 !important;
+  background:linear-gradient(95deg,#c7a96b 0%,#f0dfb8 55%,#fff3d7 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;
+}
+.hero-footnote span,.audio-card-eq { color:#e0c78f !important; }
+.hero-art::before,.hero-float-note { border-color:#d8bd8238 !important; }
+.hero-audio-card {
+  border-color:#d8bd8230 !important;
+  box-shadow:0 28px 65px #000000c9,inset 0 1px #ffffff16,0 0 38px #d8bd8210 !important;
+}
+.audio-live-dot { background:#d8bd82 !important; }
+.audio-card-eq { color:#e2c98f !important; }
+.hero-audio-card .sound-wave i {
+  background:linear-gradient(180deg,#fff0c9,#d8bd82 58%,#92784b) !important;
+  box-shadow:0 0 12px #d8bd8225 !important;
+}
+.hero-float-note {
+  color:#f0dfb8 !important;border-color:#d8bd8240 !important;
+  background:linear-gradient(145deg,#30291cdd,#15130fed) !important;
+}
+.live-tag { color:#e4ce9c !important; }
+.live-tag::before { background:#d8bd82 !important;box-shadow:0 0 12px #d8bd82 !important; }
+.fx-button[aria-pressed="true"] {
+  color:#f0dfb8 !important;border-color:#d8bd8260 !important;background:#d8bd8214 !important;
+}
+.queue-item button,.like.liked,.text-link { color:#e0c78f !important; }
+.queue-add button,.control.main-play,.quick-play {
+  color:#17130b !important;
+  background:linear-gradient(120deg,#c7a96b,#f0dfb8) !important;
+  border-color:#f0dfb8 !important;
+}
+.quick-play { box-shadow:0 8px 24px #d8bd8220 !important; }
+.genre:hover,.quick:hover,.album:hover { border-color:#d8bd8245 !important; }
+.progress-fill { background:linear-gradient(90deg,#b99a5b,#f0dfb8) !important; }
+.volume input { accent-color:#d8bd82 !important; }
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline-color:#d8bd82 !important;
+}
+@media (max-width:760px) {
+  .nav button.active { background:#d8bd8218 !important;box-shadow:inset 0 2px #d8bd82 !important; }
+}
