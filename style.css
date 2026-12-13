@@ -489,3 +489,10 @@ body.subpage-open .mobile-dock{display:none!important}
 .install-app-link>span{font-size:16px}
 .install-app-link.install-ready{border-color:#b8a47a88!important;background:#b8a47a12!important}
 .install-app-link:hover{background:#ffffff12!important}
+
+
+/* MUSIC NOVA: el reproductor compacto solo aparece en la pantalla principal */
+body:not(.library-home-active) .mini-player{display:none!important}
+body.library-home-active.has-track .mini-player{display:grid!important}
+.install-app-link{display:flex!important;flex:0 0 48px;min-height:48px;margin:0 0 18px!important;padding:0 13px!important;border:1px solid #ffffff45!important;background:#ffffff12!important;color:#fff!important;font-weight:800!important;letter-spacing:.35px}
+.install-app-link.install-ready{background:#ffffff22!important;border-color:#fff!important;box-shadow:0 0 18px #ffffff18}
