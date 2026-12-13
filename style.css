@@ -659,3 +659,45 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .sound-wave i { animation: none; }
 }
+
+
+/* VISUALIZADOR AUDIO-REACTIVO — partículas, ondas y efectos de estudio */
+#visualizer { height: 158px; margin-top: 15px; overflow: visible; }
+.visual-card {
+ position:relative; overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 100%, #176b9a35, transparent 58%),
+  linear-gradient(135deg,#111b3bed,#17183fed 62%,#101d3aed);
+}
+.visual-card::after {
+ content:"";position:absolute;inset:42px 10px 38px;z-index:0;pointer-events:none;
+ border-radius:50%;background:radial-gradient(ellipse,#48c8ed0c,transparent 68%);
+}
+.visual-top,.visual-meta,#visualizer,.audio-fx { position:relative;z-index:1; }
+.live-tag { color:#75e9f0; }
+.live-tag::before { background:#63f1dc;box-shadow:0 0 13px #63f1dc; }
+.audio-fx { display:flex;align-items:center;gap:9px;margin-top:9px; }
+.fx-button {
+ display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;
+ border:1px solid #8ac9ef40;border-radius:11px;color:#c6dff2;
+ background:linear-gradient(135deg,#ffffff12,#ffffff05);
+ font:600 10px "DM Sans",sans-serif;letter-spacing:.2px;
+ transition:background .2s,border-color .2s,box-shadow .2s,transform .2s;
+}
+.fx-button:hover { transform:translateY(-2px);border-color:#74dff0a0;background:#42c7e51b; }
+.fx-button.active {
+ color:#eaffff;border-color:#63e8edb0;
+ background:linear-gradient(110deg,#1a8d9d66,#466bd866);
+ box-shadow:0 0 18px #38cfe533,inset 0 0 12px #54d9ef20;
+}
+.fx-hint { margin-left:auto;color:#829bb8;font-size:8px;letter-spacing:1.4px; }
+.visual-meta { margin-top:12px; }
+@media(max-width:760px) {
+ #visualizer { height:132px;margin-top:12px; }
+ .audio-fx { gap:7px; }
+ .fx-button { min-height:36px;padding:0 11px; }
+ .fx-hint { font-size:7px;letter-spacing:.8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .fx-button { transition:none; }
+}
