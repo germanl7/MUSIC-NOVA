@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MUSIC NOVA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="MUSIC WAVE — tu música, tu espacio.">
 <title>MUSIC NOVA — Tu música, tu universo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +31,7 @@
     <button class="side-link" data-page="themes"><span>✧</span> Temas</button>
     <button class="side-link" data-page="hidden"><span>◌</span> Archivos ocultos</button>
     <button class="side-link" data-page="settings"><span>⚙</span> Ajustes</button>
+    <button class="side-link install-app-link" id="installAppButton" type="button"><span>↓</span> Instalar MUSIC NOVA</button>
   </nav>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -161,6 +168,9 @@
  const audio=$('#audio'), input=$('#fileInput'), overlay=$('#playerOverlay'), sidebar=$('#sidebar');
  let sleepTimerId=null,sleepTimerEndsAt=0;
  const state={tracks:[],hiddenTracks:[],videos:[],index:-1,pickedId:null,queue:[],likes:new Set(),shuffle:false,repeat:false,effect:'',search:'',sort:false,settings:{},themePreview:null,themeCategory:'Todas',jamendoId:localStorage.getItem('nova-jamendo-client-id')||''};
+ let deferredInstallPrompt=null;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('#installAppButton')?.classList.add('install-ready')});
+ window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;$('#installAppButton')?.classList.remove('install-ready');toast('MUSIC NOVA quedó instalada en tu dispositivo')});
  const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)};
  const fmt=n=>Number.isFinite(n)&&n>0?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -197,6 +207,7 @@
  function setPage(name){document.body.classList.toggle('subpage-open',['equalizer','themes','hidden','settings','queue','discover'].includes(name));all('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));all('.side-link[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));hideSidebar();if(name==='videos')renderVideos();if(name==='discover'){if($('#jamendoClientId'))$('#jamendoClientId').value=state.jamendoId}if(name==='themes')renderThemes();if(name==='hidden')renderHiddenSettings();if(name==='settings'){loadSettingsUI();restoreEQPreferences()}try{localStorage.setItem('nova-ui-state',JSON.stringify({page:name,search:$('#searchInput').value,tab:$('.tab.active')?.dataset.tab||'Canciones'}))}catch{}window.scrollTo({top:0,behavior:'smooth'})}
  function openTrackMenu(id,button){const i=state.tracks.findIndex(t=>String(t.id)===String(id));if(i<0)return;const m=$('#trackMenu'),r=button.getBoundingClientRect();m.style.top=Math.max(10,Math.min(r.bottom+5,innerHeight-390))+'px';m.style.left=Math.max(10,Math.min(r.right-245,innerWidth-257))+'px';m.dataset.index=i;m.classList.add('show')}
  input.addEventListener('change',e=>{const files=[...e.target.files];e.target.value='';if(files.length)addFiles(files)});
+ $('#installAppButton').addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==='accepted')toast('Instalación iniciada');else toast('Puedes instalarla cuando quieras desde este botón');return}const ua=navigator.userAgent||'';const isIOS=/iphone|ipad|ipod/i.test(ua);const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone){toast('MUSIC NOVA ya está instalada');return}if(isIOS){toast('En Safari: toca Compartir y elige Añadir a pantalla de inicio');return}toast('Abre el menú ⋮ del navegador y elige Instalar aplicación o Añadir a pantalla de inicio')});
  const snaptubeInput=$('#snaptubeInput');
  snaptubeInput.addEventListener('change',e=>{const files=[...e.target.files];e.target.value='';if(files.length){toast('Importando música seleccionada…');addFiles(files)}});
  $('#snaptubeImportButton').addEventListener('click',()=>{toast('Busca la canción que descargaste en Snaptube');snaptubeInput.click()});
@@ -360,6 +371,7 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){hidePlayer();hideSidebar();$('#trackMenu').classList.remove('show');$('#playerTools').classList.remove('show');$('#lyricsPanel').classList.remove('show')}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchInput').focus()}});
  async function restore(){try{const d=await dbPromise;const all=await new Promise((resolve,reject)=>{const r=d.transaction('tracks').objectStore('tracks').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});state.tracks=all.map(x=>({...x,url:URL.createObjectURL(x.blob)}));const hidden=await new Promise(res=>{const r=d.transaction('hiddenTracks').objectStore('hiddenTracks').getAll();r.onsuccess=()=>res(r.result)});state.hiddenTracks=hidden||[];const vids=await new Promise(res=>{const r=d.transaction('videos').objectStore('videos').getAll();r.onsuccess=()=>res(r.result)});state.videos=(vids||[]).map(v=>({...v,url:URL.createObjectURL(v.blob)}));const settings=await new Promise((resolve,reject)=>{const r=d.transaction('settings').objectStore('settings').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});const tx=d.transaction('settings'),s=tx.objectStore('settings');const [q,cur,rep,shuf,likes]=await Promise.all(['queue','current','repeat','shuffle','likes'].map(k=>new Promise(res=>{const r=s.get(k);r.onsuccess=()=>res(r.result)})));state.queue=q||[];state.repeat=!!rep;state.shuffle=!!shuf;state.likes=new Set(likes||[]);audio.loop=state.repeat;$('#fullRepeat').classList.toggle('active',state.repeat);$('#fullShuffle').classList.toggle('active',state.shuffle);$('#mixAll').classList.toggle('active',state.shuffle);const idx=state.tracks.findIndex(t=>t.id===cur);if(idx>=0){state.index=idx;audio.src=state.tracks[idx].url;sync();audio.pause()}render();renderVideos();renderHidden();renderHiddenSettings();void enrichExistingTracks();loadSettingsUI();restoreEQPreferences();restoreEQAdvanced();restoreUIState();if($('#jamendoClientId'))$('#jamendoClientId').value=state.jamendoId}catch(err){render();renderVideos();renderHidden();renderHiddenSettings();loadSettingsUI();restoreEQAdvanced();restoreUIState();toast('No se pudo recuperar la biblioteca guardada')}}
  function restoreUIState(){let v={};try{v=JSON.parse(localStorage.getItem('nova-ui-state')||'{}')}catch{}const p=document.getElementById('page-'+v.page)?v.page:'library';if(v.search){$('#searchInput').value=v.search;state.search=v.search.toLowerCase()}if(v.tab)all('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===v.tab));setPage(p);if(p==='library')renderSongs()} 
+ if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
  render();restore();
 })();
 </script>
