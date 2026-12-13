@@ -16,7 +16,7 @@
 <title>MUSIC NOVA — Tu música, tu universo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css?v=7">
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -50,7 +50,6 @@
   <div class="track-header"><span>#</span><span>TÍTULO</span><span class="album-col">ÁLBUM</span><span>DURACIÓN</span><span></span></div>
   <div class="song-list" id="songList"><div class="empty-library"><div class="empty-disc">♫</div><h3>Tu música está por comenzar</h3><p>Importa tus canciones desde Snaptube con el botón superior.</p></div></div>
 </section>
-<section class="page" </section>
 <section class="page" id="page-queue">
   <div class="page-heading"><div><span class="eyebrow">LO QUE VIENE DESPUÉS</span><h1>Tu cola<span class="heading-dot">.</span></h1><p>Organiza la secuencia de tu sesión.</p></div></div>
   <div class="queue-panel"><div class="queue-panel-head"><div><b>Próximas canciones</b><small id="queueTotal">0 canciones en espera</small></div><button class="subtle-button" id="clearQueue">Vaciar cola</button></div><div id="queueList" class="queue-list"><div class="empty-state">Todavía no hay canciones en la cola.</div></div></div>
@@ -121,7 +120,6 @@
   <section class="settings-group"><h3>🔔 Notificación</h3><label class="setting-row"><span><b>Control desde la barra</b><small>Controles multimedia si el navegador los admite.</small></span><input type="checkbox" data-setting="mediaControls" checked></label></section>
   
   <section class="settings-group" id="sleepTimerSettings"><h3>◷ Temporizador de reproducción</h3><p class="hidden-settings-help">Detiene la música automáticamente después del tiempo elegido.</p><label class="setting-row"><span><b>Detener después de (minutos)</b><small>Elige entre 1 y 180 minutos.</small></span><input id="sleepTimerMinutes" type="number" min="1" max="180" value="30" inputmode="numeric" style="width:76px"></label><div class="timer-setting-actions"><button type="button" id="startSleepTimer">Iniciar temporizador</button><button type="button" id="cancelSleepTimer">Cancelar</button><small id="sleepTimerStatus" aria-live="polite">Sin temporizador activo</small></div></section>
-  </section>
   <section class="settings-group"><h3>🌙 General</h3>
    <label class="setting-row"><span><b>Modo nocturno</b></span><input type="checkbox" data-setting="nightMode" checked></label>
    <label class="setting-row"><span><b>Ecualizador de 10 bandas</b><small>El ecualizador actual usa 5 bandas.</small></span><input type="checkbox" data-setting="tenBands"></label>
