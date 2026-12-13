@@ -520,3 +520,142 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .hero-buttons button { min-height: 43px; padding-inline: 11px; font-size: 9px; }
   .hero-art { right: -49px; opacity: .5; }
 }
+
+
+/* PORTADA NEXORA — paleta nocturna y escultura de sonido */
+.hero {
+  min-height: 420px;
+  padding: 58px clamp(28px, 5vw, 68px);
+  border: 1px solid #8bbcff35;
+  background:
+    radial-gradient(ellipse at 82% 48%, #1679bd45 0, transparent 36%),
+    radial-gradient(ellipse at 68% 100%, #5141b83d 0, transparent 43%),
+    linear-gradient(112deg, #07172d 0%, #102b50 48%, #18244a 100%);
+  box-shadow: 0 28px 75px #02081799, inset 0 1px #ffffff18;
+}
+.hero::before {
+  top: -62%; right: -4%; width: 680px; height: 680px;
+  background: radial-gradient(circle, #29b8e94a 0, #4568ed22 38%, transparent 68%);
+  filter: blur(24px);
+}
+.hero::after {
+  right: 5%; bottom: -190px; width: 490px; height: 490px;
+  border-color: #73c8ff18;
+  box-shadow: 0 0 0 34px #73c8ff08, 0 0 0 78px #73c8ff06, 0 0 0 126px #73c8ff04;
+}
+.hero-copy { max-width: 610px; }
+.hero-kicker {
+  color: #c8eaff; border-color: #8acfff38; background: #0c2a49a8;
+}
+.hero-kicker-dot { background: #62e5df; box-shadow: 0 0 13px #62e5df; }
+.hero-kicker-line { background: #83b9df70; }
+.hero h1 {
+  max-width: 650px; margin: 25px 0 17px;
+  font: 700 clamp(48px, 6vw, 78px)/.98 "Space Grotesk", sans-serif;
+  letter-spacing: -4.5px; text-wrap: balance;
+  text-shadow: 0 8px 35px #020b1c99;
+}
+.hero h1 em {
+  color: #75e4ed;
+  background: linear-gradient(90deg, #8cecff, #8daeff 58%, #c3b6ff);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { max-width: 410px; color: #c4d8ec; font-size: 14px; line-height: 1.8; }
+.hero-buttons { align-items: center; gap: 13px; margin-top: 28px; }
+.hero-buttons button { min-height: 50px; padding: 0 21px; border-radius: 14px; font-size: 12px; }
+.hero-buttons .primary {
+  color: #061a2c; border: 1px solid #b8f6ff;
+  background: linear-gradient(110deg, #8cecff, #9bbcff);
+  box-shadow: 0 9px 28px #020b1c70, inset 0 1px #ffffffb8;
+}
+.hero-buttons .primary:hover { box-shadow: 0 13px 34px #020b1c99, 0 0 25px #60dfff45; }
+.hero-buttons .secondary {
+  color: #e8f5ff; border: 1px solid #9acfff55;
+  background: #ffffff0c; backdrop-filter: blur(12px);
+}
+.hero-buttons .secondary:hover { background: #ffffff18; box-shadow: 0 10px 28px #020b1c55; }
+.button-play-icon { color: #eafaff; background: #174d78; }
+.hero-footnote { color: #9bb8d2; }
+.hero-footnote span { color: #78e5ef; }
+
+/* Ilustración abstracta de ondas: sin vinilo ni disco */
+.hero-art {
+  right: 7%; width: 340px; height: 270px;
+  display: grid; place-items: center;
+  border-radius: 0; transform: none; overflow: visible;
+  background: radial-gradient(ellipse, #2a85c52b 0%, #294e9d16 42%, transparent 72%);
+  box-shadow: none;
+}
+.hero-art::before {
+  inset: 13% 4%; border: 1px solid #70d9ff36; border-radius: 50%;
+  transform: rotate(-16deg) scaleY(.62);
+  box-shadow: 0 0 45px #36b9ed18, inset 0 0 40px #36b9ed10;
+}
+.hero-art::after {
+  inset: 4% 0; border-radius: 50%;
+  background: radial-gradient(ellipse, #5ad9ed16 0%, transparent 68%);
+  box-shadow: none;
+}
+.sound-wave {
+  position: relative; z-index: 2; display: flex; height: 180px;
+  align-items: center; justify-content: center; gap: 7px;
+  filter: drop-shadow(0 0 13px #42c9f077);
+}
+.sound-wave i {
+  display: block; width: 8px; border-radius: 10px;
+  background: linear-gradient(180deg, #a8d8ff 0%, #54dce7 48%, #668bff 100%);
+  box-shadow: 0 0 14px #46c8ec42;
+  animation: wave-pulse 1.8s ease-in-out infinite alternate;
+}
+.sound-wave i:nth-child(1), .sound-wave i:nth-child(17) { height: 24px; }
+.sound-wave i:nth-child(2), .sound-wave i:nth-child(16) { height: 48px; animation-delay: -.3s; }
+.sound-wave i:nth-child(3), .sound-wave i:nth-child(15) { height: 76px; animation-delay: -.7s; }
+.sound-wave i:nth-child(4), .sound-wave i:nth-child(14) { height: 112px; animation-delay: -.2s; }
+.sound-wave i:nth-child(5), .sound-wave i:nth-child(13) { height: 145px; animation-delay: -.9s; }
+.sound-wave i:nth-child(6), .sound-wave i:nth-child(12) { height: 102px; animation-delay: -.5s; }
+.sound-wave i:nth-child(7), .sound-wave i:nth-child(11) { height: 70px; animation-delay: -.1s; }
+.sound-wave i:nth-child(8), .sound-wave i:nth-child(10) { height: 118px; animation-delay: -.6s; }
+.sound-wave i:nth-child(9) { height: 164px; animation-delay: -.4s; }
+.wave-core { display: none; }
+@keyframes wave-pulse {
+  from { transform: scaleY(.72); opacity: .72; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@media (max-width: 1100px) {
+  .hero-art { right: 3%; width: 280px; height: 230px; }
+  .hero-copy { max-width: 68%; }
+}
+@media (max-width: 760px) {
+  .hero {
+    min-height: 385px; align-items: flex-start; padding: 27px 20px 25px;
+    border-radius: 23px;
+  }
+  .hero-copy { max-width: 100%; }
+  .hero-kicker { gap: 7px; padding: 7px 10px; font-size: 7px; letter-spacing: 1px; }
+  .hero-kicker-line { width: 10px; }
+  .hero h1 {
+    max-width: 330px; margin: 23px 0 12px;
+    font-size: clamp(42px, 11.5vw, 54px); line-height: .99; letter-spacing: -3px;
+  }
+  .hero p { max-width: 275px; color: #d0e0f1; font-size: 12px; line-height: 1.65; }
+  .hero-buttons { display: flex; gap: 9px; margin-top: 20px; }
+  .hero-buttons button { min-height: 45px; padding: 0 13px; border-radius: 12px; font-size: 10px; }
+  .hero-footnote { margin-top: 19px; font-size: 8px; letter-spacing: 1.2px; }
+  .hero-art {
+    top: auto; right: -38px; bottom: -35px; width: 205px; height: 150px;
+    opacity: .7; transform: scale(.78); transform-origin: center;
+  }
+  .sound-wave { height: 130px; gap: 5px; }
+  .sound-wave i { width: 5px; }
+  .hero-art::before { inset: 12% 2%; }
+}
+@media (max-width: 370px) {
+  .hero { min-height: 395px; padding-inline: 16px; }
+  .hero h1 { font-size: 40px; }
+  .hero-buttons { flex-wrap: wrap; }
+  .hero-buttons button { min-height: 43px; padding-inline: 11px; font-size: 9px; }
+  .hero-art { right: -55px; opacity: .58; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-wave i { animation: none; }
+}
