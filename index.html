@@ -166,9 +166,10 @@ function initAudioFX(){
  audio.addEventListener('ended',()=>{if(!S.repeat)next()});
  q('#effectsMaster')?.addEventListener('change',e=>{S.effects=e.target.checked;if(q('#effectsStatus'))q('#effectsStatus').textContent=S.effects?'ACTIVO':'DESACTIVADO';q('.effects-grid')?.classList.toggle('effects-muted',!S.effects);if(!S.effects){S.activeEffect='';document.body.dataset.effect='';qa('.effect-card').forEach(c=>c.classList.remove('selected'))}});
  document.addEventListener('click',e=>{
+   if(e.target.closest('#openFull')){e.preventDefault();e.stopImmediatePropagation();q('#playerOverlay').classList.add('open');return}
    const b=e.target.closest('button');if(!b)return;
    const action=b.dataset.do;
-   if(action||b.id){e.preventDefault();e.stopImmediatePropagation()}
+   e.preventDefault();e.stopImmediatePropagation();
    if(action==='upload'||b.id==='uploadTrigger'){input.click();return}
    if(action==='play-song'){const i=S.tracks.findIndex(t=>String(t.id)===b.dataset.id);if(i>=0)playAt(i);return}
    if(action==='song-menu'){menu(b.dataset.id,b);return}
