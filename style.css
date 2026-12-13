@@ -88,3 +88,8 @@ body.sidebar-open .mini-player{display:none!important}
 .lyrics-panel pre{max-height:28vh;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#e5e9e5;font:12px/1.7 "DM Sans",sans-serif}
 .lyrics-panel a{color:#e5c88f}
 @media(max-width:760px){.player-tools,.lyrics-panel{margin-bottom:12px}.tools-effects{gap:6px}.sound-effect{font-size:16px}}
+
+/* Interacciones consistentes */
+.disc-paused .record-ring,.disc-paused .record-halo{animation-play-state:paused!important}
+.collection-row{display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left}
+.collection-row:hover{background:#ffffff0a}
