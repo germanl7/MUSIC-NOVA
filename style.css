@@ -72,3 +72,19 @@ body.has-track .mini-player{display:grid}
  .full-controls{margin:9px 0}
  .full-controls .big-play{width:54px;height:54px}
 }
+
+
+/* Correcciones solicitadas: menú móvil, paneles del reproductor y efectos reales */
+body.sidebar-open .mini-player{display:none!important}
+.player-tools,.lyrics-panel{display:none;margin:0 0 16px;padding:15px;border:1px solid #ffffff20;border-radius:15px;background:#11191bee}
+.player-tools.show,.lyrics-panel.show{display:block;animation:fade .2s}
+.tools-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#e9d7ae;font-size:10px;letter-spacing:1.2px}
+.tools-head button{border:0;background:none;color:#fff;font-size:21px}
+.tools-effects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sound-effect{min-height:58px;border:1px solid #ffffff1a;border-radius:11px;background:#ffffff08;color:#e8d5a9;font-size:18px}
+.sound-effect span{display:block;margin-top:5px;color:#dce2dd;font-size:10px}
+.sound-effect.active{border-color:#d9bd83;background:#d9bd8322;box-shadow:0 0 18px #d9bd8320}
+.player-tools>small{display:block;margin-top:10px;color:#87938e;font-size:9px}
+.lyrics-panel pre{max-height:28vh;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#e5e9e5;font:12px/1.7 "DM Sans",sans-serif}
+.lyrics-panel a{color:#e5c88f}
+@media(max-width:760px){.player-tools,.lyrics-panel{margin-bottom:12px}.tools-effects{gap:6px}.sound-effect{font-size:16px}}
