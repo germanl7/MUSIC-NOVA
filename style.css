@@ -754,3 +754,7 @@ body.library-home-active.has-track .mini-player{display:grid!important}
   .alphabet-index button{width:15px;font-size:6px}
   .alphabet-current{right:21px;width:24px;height:24px}
 }
+
+.alphabet-index,.alphabet-current{display:none}
+body.library-home-active .alphabet-index{display:flex}
+body.library-home-active .alphabet-current{display:grid}
