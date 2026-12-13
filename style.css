@@ -795,3 +795,58 @@ body.library-home-active .alphabet-current{display:grid}
 #page-library .collection-arrow{opacity:.75}
 @media(max-width:760px){#page-library .library-toolbar{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;margin:8px 0 12px!important;min-height:36px!important}#page-library .mix-button{flex-basis:36px!important;width:36px!important;min-width:36px!important}#page-library .toolbar-actions{flex:1 1 auto!important;display:flex!important;flex-wrap:nowrap!important;gap:3px!important}#page-library .toolbar-actions .snaptube-import-button{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:33px!important;min-height:33px!important;padding:0 7px!important;font-size:9px!important}#page-library .toolbar-actions .icon-button{flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:33px!important}#page-library .collection-card{min-height:65px!important;padding:3px 0!important}#page-library .collection-card>img,#page-library .collection-art{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:7px!important}}
 @media(max-width:360px){#page-library .library-toolbar{gap:3px!important}#page-library .mix-button{flex-basis:32px!important;width:32px!important;min-width:32px!important}#page-library .toolbar-actions{gap:1px!important}#page-library .toolbar-actions .snaptube-import-button{padding:0 5px!important;font-size:8px!important}#page-library .toolbar-actions .icon-button{flex-basis:27px!important;width:27px!important;min-width:27px!important}}
+
+
+/* MUSIC NOVA v13 — instalación por dispositivo y distribución adaptable */
+.install-app-link{display:none!important}
+.install-app-link[hidden]{display:none!important}
+.install-app-link.install-ready:not([hidden]){display:flex!important}
+@media(min-width:1100px){
+  .main-area{padding-left:clamp(34px,4vw,64px);padding-right:clamp(34px,4vw,64px)}
+  #page-library .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  #page-library .collection-card{min-height:88px;padding:9px 6px!important}
+  #page-library .collection-card>img,#page-library .collection-art{width:62px;height:62px;flex-basis:62px}
+  .settings-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+  .settings-group{min-width:0}
+}
+@media(min-width:761px) and (max-width:1099px){
+  .main-area{padding-left:28px;padding-right:28px}
+  #page-library .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .main-area{padding-left:12px!important;padding-right:12px!important}
+  .topbar{display:grid!important;grid-template-columns:36px auto minmax(0,1fr) 40px;gap:8px!important}
+  .top-brand{white-space:nowrap}
+  .top-spacer{display:none}
+  .search-box{justify-self:end;width:40px;min-width:40px}
+  .search-box:focus-within{left:12px!important;right:58px!important;width:auto!important}
+  #page-library .tabs{gap:22px;margin-bottom:16px}
+  #page-library .library-toolbar{display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;gap:7px!important;align-items:center!important}
+  #page-library .mix-button{width:38px!important;min-width:38px!important;flex-basis:38px!important}
+  #page-library .toolbar-actions{display:grid!important;grid-template-columns:minmax(0,1fr) 34px 34px!important;gap:5px!important;min-width:0!important}
+  #page-library .toolbar-actions .snaptube-import-button{width:100%!important;min-width:0!important;justify-content:center!important;padding:0 7px!important;font-size:10px!important;overflow:hidden;text-overflow:ellipsis}
+  #page-library .toolbar-actions .icon-button{width:34px!important;min-width:34px!important;flex-basis:34px!important}
+  #page-library .track-header,#page-library .song-row{grid-template-columns:22px minmax(0,1fr) 48px 24px!important;gap:6px!important}
+  #page-library .track-header .album-col,#page-library .song-row .song-album{display:none!important}
+  #page-library .song-row{min-height:60px;padding:7px 3px!important}
+  #page-library .song-info{min-width:0!important}
+  #page-library .song-info b,#page-library .song-info small{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  #page-library .collection-grid{grid-template-columns:1fr!important;gap:9px!important}
+  #page-library .collection-card{min-height:68px!important;padding:4px 0!important}
+  #page-library .collection-card>img,#page-library .collection-art{width:50px!important;height:50px!important;flex-basis:50px!important}
+  .page-heading{align-items:flex-start;gap:12px}
+  .page-heading h1{font-size:clamp(29px,8vw,37px)}
+  .settings-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .settings-group{min-width:0;padding:15px!important}
+}
+@media(max-width:370px){
+  .main-area{padding-left:8px!important;padding-right:8px!important}
+  .topbar{grid-template-columns:34px auto minmax(0,1fr) 36px;gap:6px!important}
+  .mobile-menu{width:34px!important}
+  .top-brand{font-size:12px!important}
+  #page-library .library-toolbar{grid-template-columns:34px minmax(0,1fr)!important;gap:4px!important}
+  #page-library .mix-button{width:34px!important;min-width:34px!important;flex-basis:34px!important}
+  #page-library .toolbar-actions{grid-template-columns:minmax(0,1fr) 30px 30px!important;gap:3px!important}
+  #page-library .toolbar-actions .icon-button{width:30px!important;min-width:30px!important;flex-basis:30px!important}
+  #page-library .toolbar-actions .snaptube-import-button{font-size:9px!important;padding:0 4px!important}
+}
