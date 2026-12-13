@@ -1453,3 +1453,26 @@ button:focus-visible,input:focus-visible,select:focus-visible {
 @media (max-width:760px) {
   .nav button.active { background:#d8bd8218 !important;box-shadow:inset 0 2px #d8bd82 !important; }
 }
+
+
+/* Remates de acento: ningún detalle azul/menta en los controles principales. */
+.profile {
+  color:#f0dfb8 !important;
+  background:linear-gradient(145deg,#3a3020,#17130d) !important;
+  border:1px solid #d8bd8245 !important;
+  box-shadow:0 0 22px #d8bd8212 !important;
+}
+.hero-buttons .primary {
+  color:#1b160c !important;
+  border-color:#f0dfb8 !important;
+  background:linear-gradient(115deg,#c7a96b,#f0dfb8) !important;
+  box-shadow:0 10px 28px #00000055,inset 0 1px #ffffffb8 !important;
+}
+.hero-buttons .primary:hover {
+  box-shadow:0 15px 35px #00000088,0 0 28px #d8bd8222 !important;
+}
+.button-play-icon {
+  color:#20190d !important;
+  background:#f0dfb8 !important;
+}
+.note-two { color:#f0dfb8 !important;border-color:#d8bd8240 !important; }
