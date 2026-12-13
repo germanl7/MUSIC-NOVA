@@ -673,3 +673,23 @@ body.library-home-active.has-track .mini-player{display:grid!important}
   #page-library .toolbar-actions .icon-button{width:32px!important;min-width:32px!important}
   #page-library .toolbar-actions .snaptube-import-button{font-size:9px!important;padding:0 5px!important}
 }
+
+
+/* MUSIC NOVA v7 — distribución final y carga móvil */
+@media(max-width:760px){
+  #page-library{padding:12px 12px 120px!important;}
+  #page-library .tabs{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin:0 -12px 14px!important;padding:0 12px 5px!important;}
+  #page-library .tabs::-webkit-scrollbar{display:none}
+  #page-library .library-toolbar{display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;gap:7px!important;align-items:center!important;margin:8px 0 14px!important}
+  #page-library .mix-button{width:54px!important;min-width:54px!important;height:42px!important}
+  #page-library .toolbar-actions{display:grid!important;grid-template-columns:minmax(0,1fr) 36px 36px!important;gap:6px!important;width:100%!important}
+  #page-library .toolbar-actions .snaptube-import-button{min-width:0!important;width:100%!important;height:42px!important;padding:0 7px!important;font-size:10px!important;white-space:nowrap!important}
+  #page-library .toolbar-actions .icon-button{width:36px!important;min-width:36px!important;height:42px!important}
+  #page-library .track-header{grid-template-columns:22px minmax(0,1fr) 54px 22px!important;gap:7px!important}
+  #page-library .track-header .album-col,#page-library .song-row .song-album{display:none!important}
+  #page-library .song-row{grid-template-columns:22px minmax(0,1fr) 54px 22px!important;gap:7px!important;padding:8px 4px!important}
+  #page-library .song-info{min-width:0!important}
+}
+@media(max-width:360px){#page-library .library-toolbar{grid-template-columns:48px minmax(0,1fr)!important;gap:5px!important}#page-library .mix-button{width:48px!important;min-width:48px!important}#page-library .toolbar-actions{grid-template-columns:minmax(0,1fr) 32px 32px!important;gap:4px!important}#page-library .toolbar-actions .icon-button{width:32px!important;min-width:32px!important}}
+body:not(.library-home-active) .mini-player{display:none!important}
+body.library-home-active.has-track .mini-player{display:grid!important}
