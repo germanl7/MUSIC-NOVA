@@ -36,6 +36,107 @@ main{grid-column:2;max-width:1600px;width:100%;margin:auto;padding:26px clamp(20
 .album{background:#ffffff03}.album:focus-visible,.quick:focus-visible,.primary:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media(max-width:760px){.sound-stage{grid-template-columns:1fr;gap:10px}.visual-card,.queue-card{padding:14px}.queue-items{max-height:100px}#visualizer{height:90px}}
 
+
+/* NEXORA — dirección visual editorial / nueva identidad */
+:root{color-scheme:light;--bg:#f4f2ed;--panel:#fff;--panel2:#ece9e2;--line:#dedbd3;--muted:#77756f;--text:#191a1d;--lime:#d5ff52;--violet:#5c58e8;--pink:#f07867;--radius:22px}
+html{background:var(--bg);scroll-padding-top:24px}
+body{background:linear-gradient(135deg,#f7f5f0 0%,#efede7 58%,#f8f6f1 100%);color:var(--text);font-family:'DM Sans',sans-serif}
+.ambient{opacity:.22;mix-blend-mode:multiply}.ambient:before{background:#d5ff52;opacity:.25}.ambient:after{background:#9c96f3;opacity:.2}
+.app{grid-template-columns:260px minmax(0,1fr);padding-bottom:112px}
+.sidebar{width:260px;background:#fbfaf7f2;border-right:1px solid #dedbd3;backdrop-filter:blur(22px);padding:32px 22px}
+.brand{font-size:22px;color:#191a1d;padding:0 8px 48px}.brand span:last-child{color:#5552dc}
+.brand-mark{background:#1d1e23;color:#d5ff52;border-radius:12px;box-shadow:none}
+.nav-label{color:#9b9890;letter-spacing:2px}
+.nav button{color:#77756f;border-radius:12px;padding:13px 14px;font-size:13px}
+.nav button:hover,.nav button.active{background:#eeece6;color:#17181c}
+.nav button.active{box-shadow:inset 3px 0 #5c58e8;font-weight:700}
+.sidebar-bottom .upgrade{background:#1d1e23;color:#fff;border:0;border-radius:18px;padding:19px}
+.upgrade p{color:#b8b7b2}.upgrade button{background:#d5ff52;border-radius:10px}
+main{grid-column:2;max-width:1700px;padding:28px clamp(22px,4.2vw,68px) 70px}
+.topbar{margin-bottom:28px;gap:18px}
+.search{background:#fff;border:1px solid #e4e1da;border-radius:30px;max-width:490px;height:48px;color:#777}
+.search input{color:#191a1d}.search input::placeholder{color:#aaa69e}
+.icon-btn{background:#fff;border:1px solid #e4e1da;color:#4c4a45;border-radius:50%}
+.profile{background:#1d1e23;color:#d5ff52}
+.hero{min-height:390px;padding:54px 58px;border:0;border-radius:28px;background:linear-gradient(100deg,#171923 0%,#22243a 53%,#37335d 100%);box-shadow:0 24px 60px #34314a22}
+.hero:before{width:520px;height:520px;right:0;top:-44%;background:radial-gradient(circle,#d5ff5270 0,#8580ff44 34%,transparent 68%)}
+.hero:after{right:9%;bottom:-100px;width:330px;height:330px;border-color:#ffffff35;box-shadow:0 0 0 32px #ffffff09,0 0 0 68px #ffffff06}
+.hero-copy{max-width:550px}.eyebrow{color:#d5ff52;letter-spacing:3px;font-size:10px}
+.hero h1{font-size:clamp(42px,5.2vw,68px);letter-spacing:-3.5px;line-height:.99;margin:20px 0}
+.hero h1 em{color:#d5ff52}.hero p{color:#c5c5d0;font-size:14px;line-height:1.8;max-width:400px}
+.primary{background:#d5ff52;color:#17181c;border-radius:30px;padding:14px 22px;box-shadow:0 10px 28px #d5ff5220}
+.secondary{border-radius:30px;background:#ffffff12;border-color:#ffffff30;padding:14px 21px}
+.hero-art{right:11%;width:260px;height:260px;border-radius:32px;transform:rotate(7deg);background:linear-gradient(145deg,#e8c6a4,#f17f72 42%,#514f9c);box-shadow:0 28px 70px #0007}
+.hero-art:before{inset:13px;border-radius:24px;border-color:#ffffff75}
+.hero-art:after{inset:30px;border-radius:50%;background:repeating-radial-gradient(circle,#171923 0 4px,#ffffff28 5px 6px);box-shadow:inset 0 0 35px #0008}
+.hero-disc{font-size:17px;letter-spacing:3px}
+.section{margin-top:48px}
+.section-head{margin-bottom:19px}
+.section-head h2{font-size:23px;letter-spacing:-.9px;color:#202126}
+.section-head p{font-size:12px;color:#88857e}
+.text-link{color:#5552dc;font-size:12px}
+.quick-grid{gap:12px}
+.quick{background:#fff;border:1px solid #e6e3dc;border-radius:15px;padding:10px;box-shadow:0 5px 15px #27251d06}
+.quick:hover,.album:hover{background:#fff;transform:translateY(-4px);box-shadow:0 13px 28px #27251d12}
+.quick img{width:58px;height:58px;border-radius:10px}
+.quick-info strong{font-size:12px;color:#25262a}.quick-info small{color:#8d8982}
+.quick-play{background:#1d1e23;color:#d5ff52;opacity:1;width:30px;height:30px}
+.album-grid{gap:17px}
+.album{padding:10px;background:transparent;border-radius:17px}
+.album img{border-radius:14px;box-shadow:0 12px 26px #24221c18;aspect-ratio:1}
+.album strong{font-size:13px;color:#24252a;margin-top:13px}.album small{color:#89857e;font-size:11px}
+.genre{height:116px;border:0;border-radius:17px;padding:18px;font-size:18px;box-shadow:inset 0 -50px 60px #0002}
+.g1{background:linear-gradient(135deg,#91a995,#365a4d)}.g2{background:linear-gradient(135deg,#8580d2,#37336f)}.g3{background:linear-gradient(135deg,#ed9b88,#934b53)}.g4{background:linear-gradient(135deg,#d6b77b,#8d683d)}
+.track-list{border-top:1px solid #dedbd3}
+.track{border-bottom:1px solid #e9e6df;padding:12px 10px;border-radius:12px}
+.track:hover{background:#fff}
+.track.selected{background:#eeedf9;box-shadow:inset 3px 0 #5c58e8}
+.track.selected .track-num{color:#5552dc}
+.track-num{color:#a19d94}.track-title strong{color:#27282c;font-size:13px}.track-title small,.track-album{color:#88857e}
+.duration{color:#89857e}.like{color:#9d9991}.like.liked{color:#e46e78}
+.sound-stage{margin-top:22px;grid-template-columns:minmax(0,1.45fr) minmax(260px,.8fr);gap:15px}
+.visual-card,.queue-card{background:#fff;border:1px solid #e4e1da;border-radius:18px;padding:20px;box-shadow:0 8px 25px #24221c08}
+.visual-top strong,.queue-top strong{color:#25262a;font-size:15px}
+.live-tag{color:#5552dc}.live-tag:before{background:#5552dc;box-shadow:0 0 10px #5552dc}
+.visual-meta,.queue-count{color:#89857e}
+#visualizer{height:105px}
+.queue-item{background:#f4f2ed;border-radius:10px}
+.queue-item strong{color:#27282c}.queue-item small{color:#89857e}.queue-item button{color:#6f6b64}
+.queue-add select{background:#f5f3ee;color:#34343a;border-color:#e4e1da}
+.queue-add button{background:#1d1e23;color:#d5ff52;border-radius:10px}
+.empty{color:#8b877f}
+.player{left:260px;height:94px;background:#fbfaf7f2;border-top:1px solid #dedbd3;backdrop-filter:blur(24px);grid-template-columns:minmax(170px,1fr) minmax(230px,1.3fr) minmax(130px,1fr);padding:0 34px;box-shadow:0 -12px 36px #24221c0a}
+.now-playing img{width:52px;height:52px;border-radius:11px}
+.now-playing strong{color:#25262a;font-size:12px}.now-playing small{color:#89857e}
+.player-controls{gap:7px}.control{color:#716e67}.control:hover{color:#5552dc}
+.control.main-play{background:#1d1e23;color:#d5ff52;width:38px;height:38px}
+.progress-row{color:#8c887f}.progress{background:#e2dfd7}.progress-fill{background:#5552dc}
+.volume{color:#77736c}.volume input{accent-color:#5552dc}
+.toast{background:#202127;color:#fff;border:0;border-radius:24px}
+button{transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+@media(max-width:1050px){.hero-art{right:6%;width:210px;height:210px}.album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ .app{padding-bottom:148px}
+ .sidebar{inset:auto 0 82px;width:auto;height:62px;padding:5px 8px;background:#fbfaf7f5;border-top:1px solid #dedbd3}
+ .nav button{color:#77736c}.nav button.active{box-shadow:none;background:#eeedf9;color:#5552dc}
+ .player{left:0;height:80px;padding:0 13px;background:#fbfaf7f5;grid-template-columns:minmax(0,1fr) auto}
+ .player-controls{grid-column:2}.control.main-play{width:35px;height:35px}
+ main{padding:17px 15px 38px}.topbar{margin-bottom:20px}.mobile-brand{color:#202126}.mobile-brand .brand-mark{background:#202126;color:#d5ff52}
+ .search{background:#fff;border-color:#e4e1da}.profile{background:#202126}
+ .hero{min-height:330px;padding:30px 23px;border-radius:22px}
+ .hero h1{font-size:42px;letter-spacing:-2.4px}.hero-copy{max-width:78%}
+ .hero p{font-size:12px;max-width:280px}.hero-art{width:135px;height:135px;right:-17px;top:20px;opacity:.78}
+ .hero-art:before{inset:8px}.hero-art:after{inset:17px}
+ .section{margin-top:34px}.section-head h2{font-size:20px}
+ .quick-grid{grid-template-columns:1fr}.quick{background:#fff}
+ .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.album{padding:7px}
+ .genre-grid{gap:9px}.genre{height:91px;font-size:15px}
+ .sound-stage{grid-template-columns:1fr;gap:10px}.visual-card,.queue-card{padding:15px}
+ #visualizer{height:86px}.queue-items{max-height:100px}
+ .track{background:transparent}.track:hover{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){.ambient:before,.ambient:after{animation:none!important}}
+
 </style>
 </head>
 <body>
