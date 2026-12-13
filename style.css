@@ -1548,3 +1548,112 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:#f
 @media(max-width:760px) {
   .nav button.active { background:#ffffff12 !important;box-shadow:inset 0 2px #fff !important; }
 }
+
+
+/* NEXORA — REORGANIZACIÓN MÓVIL REAL
+   Cabecera en dos niveles, tarjetas equilibradas y controles sin desbordes. */
+@media (max-width:760px) {
+  html,body { width:100%; overflow-x:hidden; }
+  .app { width:100%; overflow:clip; }
+  main { width:100%; max-width:none; padding:15px 14px calc(var(--alto-reproductor) + var(--alto-navegacion-movil) + 24px); }
+  .topbar {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand actions" "search search";
+    align-items:center;
+    gap:13px 10px;
+    margin:0 0 18px;
+    padding:2px 0 13px;
+    border-bottom:1px solid #ffffff12;
+  }
+  .mobile-brand { grid-area:brand; min-width:0; font-size:16px; letter-spacing:.2px; }
+  .top-actions { grid-area:actions; margin:0; }
+  .search {
+    grid-area:search;
+    width:100%; max-width:none; height:44px;
+    padding:0 13px; border-radius:13px;
+  }
+  .search input { font-size:12px; }
+  .search-suggestions { top:100%; left:0; right:0; width:100%; max-height: min(55vh,420px); overflow:auto; }
+  .sound-stage { margin-top:0; gap:12px; }
+  .visual-card,.queue-card { padding:15px; border-radius:17px; }
+  .visual-top { align-items:flex-start; }
+  .visual-top strong,.queue-top strong { font-size:14px; }
+  .live-tag { font-size:8px; white-space:normal; text-align:right; }
+  #visualizer { height:90px; margin-top:8px; }
+  .visual-meta { flex-wrap:wrap; font-size:9px; }
+  .queue-add { align-items:stretch; }
+  .queue-add select { min-height:43px; font-size:11px; }
+  .queue-add button { min-height:43px; padding:0 11px; font-size:10px; white-space:nowrap; }
+  .section { margin-top:29px; }
+  .section-head { align-items:flex-start; gap:9px; }
+  .section-head h2 { font-size:19px; line-height:1.2; }
+  .section-head p { max-width:100%; font-size:11px; }
+  .text-link { flex:0 0 auto; padding-top:4px; }
+  .quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .quick { min-height:68px; gap:8px; padding:8px; border-radius:13px; }
+  .quick img { width:42px; height:42px; flex-basis:42px; border-radius:9px; }
+  .quick-info strong { font-size:10px; }
+  .quick-info small { font-size:9px; }
+  .quick-play { width:27px; height:27px; flex-basis:27px; font-size:10px; }
+  .album-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .album { padding:8px; border-radius:15px; }
+  .album img { border-radius:11px; }
+  .genre-grid { gap:9px; }
+  .genre { height:88px; font-size:14px; }
+  .track-list { overflow:hidden; border-radius:13px; }
+  .track { grid-template-columns:20px minmax(0,1fr) 34px 30px; gap:5px; min-width:0; padding:9px 5px; }
+  .track-title { gap:7px; }
+  .track-title img { width:36px; height:36px; flex-basis:36px; }
+  .track-title strong { font-size:10px; }
+  .track-title small { font-size:9px; }
+  .duration { font-size:9px; }
+  .like { width:30px; height:32px; }
+  .player {
+    left:0; right:0; bottom:var(--alto-navegacion-movil);
+    height:var(--alto-reproductor);
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:7px; padding:0 10px;
+    border-radius:15px 15px 0 0;
+  }
+  .now-playing { min-width:0; gap:8px; }
+  .now-playing img { width:39px; height:39px; flex-basis:39px; }
+  .now-playing strong,.now-playing small { max-width:min(28vw,145px); }
+  .now-playing strong { font-size:10px; }
+  .now-playing small { font-size:8px; }
+  .now-playing .like { width:27px; flex:0 0 27px; }
+  .player-controls { grid-column:2; min-width:0; }
+  .control-row { gap:2px; }
+  .control-row #shuffle,.control-row #repeat { display:none; }
+  .control { width:29px; height:34px; font-size:11px; }
+  .control.main-play { width:36px; height:36px; }
+  .progress-row,.volume { display:none; }
+  .sidebar {
+    bottom:0; height:var(--alto-navegacion-movil);
+    padding:4px 5px max(4px,env(safe-area-inset-bottom));
+    border-top:1px solid #ffffff18;
+  }
+  .nav { justify-content:space-between; gap:2px; }
+  .nav button { min-height:50px; padding:4px 1px; font-size:9px; }
+  .nav-ico { font-size:17px; }
+  .toast { bottom:calc(var(--alto-reproductor) + var(--alto-navegacion-movil) + 12px); }
+}
+@media (max-width:390px) {
+  main { padding-right:11px; padding-left:11px; }
+  .mobile-brand { font-size:14px; }
+  .mobile-brand .brand-mark { width:27px; height:27px; flex-basis:27px; }
+  .quick-grid { grid-template-columns:1fr; }
+  .quick { min-height:62px; }
+  .queue-add { flex-wrap:wrap; }
+  .queue-add select { flex:1 1 100%; }
+  .queue-add button { flex:1 1 100%; }
+  .now-playing strong,.now-playing small { max-width:100px; }
+  .control-row { gap:0; }
+  .control { width:26px; }
+}
+@media (max-width:350px) {
+  .nav button { font-size:8px; }
+  .section-head h2 { font-size:17px; }
+  .track { grid-template-columns:17px minmax(0,1fr) 29px 27px; gap:3px; }
+  .track-title img { width:32px; height:32px; flex-basis:32px; }
+}
