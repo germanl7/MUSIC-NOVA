@@ -1024,3 +1024,38 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
  #page-library #mixAll{column-gap:10px!important}
  #page-library #mixAll b{margin-left:3px!important}
 }
+
+/* MENÚ DE CANCIÓN — panel adaptable para escritorio y móvil */
+.context-menu#trackMenu{width:330px;max-height:min(86vh,690px);padding:0;overflow:hidden;border:1px solid #ffffff20;border-radius:20px;background:rgba(13,19,21,.98);backdrop-filter:blur(26px);box-shadow:0 24px 80px #000d;grid-template-rows:auto minmax(0,1fr) auto}
+.track-menu-head{display:flex;align-items:center;gap:12px;padding:16px 15px 14px;border-bottom:1px solid #ffffff12;background:linear-gradient(120deg,#ffffff08,transparent)}
+.track-menu-art{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:#ffffff0a;color:var(--gold);font-size:23px}
+.track-menu-art img{width:100%;height:100%;object-fit:cover}
+.track-menu-meta{min-width:0;display:grid;gap:4px;flex:1}
+.track-menu-meta small{font-size:8px;letter-spacing:1.4px;color:#89958f}
+.track-menu-meta b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f1f3ef}
+.track-menu-meta span{font-size:10px;color:#a1aaa5}
+.track-menu-head-actions{display:flex;gap:5px}
+.track-menu-head-actions button{width:34px;height:34px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff08;color:#e8d4a8;font-size:17px}
+.track-menu-scroll{overflow:auto;padding:7px 9px;overscroll-behavior:contain}
+.context-menu#trackMenu .track-menu-scroll button{width:100%;height:43px;display:grid;grid-template-columns:28px minmax(0,1fr) 14px;align-items:center;gap:9px;padding:0 9px;border:0;border-radius:10px;background:transparent;text-align:left;color:#e7ece8}
+.context-menu#trackMenu .track-menu-scroll button i{font-style:normal;color:#d7bd89;font-size:17px;text-align:center}
+.context-menu#trackMenu .track-menu-scroll button span{font-size:11px;color:#e7ece8}
+.context-menu#trackMenu .track-menu-scroll button>b{font-size:17px;font-weight:400;color:#77837d}
+.context-menu#trackMenu .track-menu-scroll button:hover{background:#ffffff0b}
+.track-menu-label{padding:12px 9px 5px;color:#78857f;font-size:8px;letter-spacing:1.5px}
+.context-menu#trackMenu .track-menu-scroll .track-menu-danger i,.context-menu#trackMenu .track-menu-scroll .track-menu-danger span{color:#e49b91}
+.track-menu-volume{padding:13px 17px 16px;border-top:1px solid #ffffff13;background:#ffffff04}
+.track-menu-volume>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.track-menu-volume b{font-size:11px;color:#e8ece8}
+.track-menu-volume output{font-size:11px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.track-menu-volume input{width:100%;height:4px;accent-color:var(--gold);cursor:pointer}
+@media(max-width:760px){
+ .context-menu#trackMenu{position:fixed!important;top:auto!important;left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto;max-height:min(82dvh,680px);border-radius:22px;z-index:85;animation:menuSheetIn .22s ease}
+ .context-menu#trackMenu .track-menu-head{padding:16px 16px 14px}
+ .context-menu#trackMenu .track-menu-scroll{padding:7px 10px;max-height:calc(82dvh - 180px)}
+ .context-menu#trackMenu .track-menu-scroll button{height:46px}
+ .context-menu#trackMenu .track-menu-scroll button span{font-size:12px}
+ .track-menu-label{padding-top:13px}
+ .track-menu-volume{padding:13px 18px calc(15px + env(safe-area-inset-bottom))}
+}
+@keyframes menuSheetIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
