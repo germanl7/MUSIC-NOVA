@@ -1,4 +1,4 @@
-const CACHE_NAME='music-nova-pwa-v26';
+const CACHE_NAME='music-nova-pwa-v27';
 const APP_SHELL=['./','./index.html','./style.css?v=25','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('music-nova-pwa-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
