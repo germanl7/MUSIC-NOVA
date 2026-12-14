@@ -1232,3 +1232,54 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
 .full-bottom #discButton:hover{color:#fff!important}
 .full-bottom #trackPosition{margin-left:0!important;color:#9ca7a1!important}
 .full-bottom .track-position-spacer{display:none!important}
+
+
+/* MUSIC NOVA — pie del reproductor en tres anclajes y visualizador sin recorte */
+.full-bottom{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:38px;
+  box-sizing:border-box!important;
+  gap:0!important;
+  padding:12px 2px 0!important;
+}
+.full-bottom #fullLike{flex:0 0 auto!important;margin:0!important}
+.full-bottom #trackPosition{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-10%)!important;
+  margin:0!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+.full-bottom #discButton{
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  margin-right:0!important;
+}
+.full-bottom .track-position-spacer{display:none!important}
+
+/* El canvas crece fuera del vinilo para que las ondas no queden cortadas */
+.record-stage,.record-wrap{overflow:visible!important}
+.record-wrap{isolation:isolate;contain:none!important}
+.record-visualizer{
+  position:absolute!important;
+  left:-60%!important;
+  top:-60%!important;
+  width:220%!important;
+  height:220%!important;
+  max-width:none!important;
+  max-height:none!important;
+  overflow:visible!important;
+  z-index:4!important;
+  pointer-events:none!important;
+}
+.record-halo{overflow:visible!important}
+@media(max-width:760px){
+  .full-bottom{min-height:38px!important;padding:8px 2px 0!important}
+  .record-stage,.record-wrap{overflow:visible!important}
+}
