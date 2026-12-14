@@ -1623,3 +1623,112 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
 #playerOverlay>.record-art-backdrop:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.24) 52%,rgba(0,0,0,.48))!important;pointer-events:none!important}
 #playerOverlay>.full-player{position:relative!important;z-index:1!important;width:100%!important;min-height:100vh!important;min-height:100dvh!important;min-height:100svh!important;box-sizing:border-box!important}
 @media(max-width:760px){#playerOverlay>.record-art-backdrop img.record-backdrop-art{object-fit:cover!important;object-position:center!important;filter:brightness(.58) saturate(1.12)!important}#playerOverlay>.full-player{width:100%!important;min-height:100svh!important;min-height:100dvh!important}}
+
+
+/* MUSIC NOVA — ajuste final responsive para escritorio y móviles */
+#playerOverlay{
+  height:100dvh!important;
+  min-height:100svh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+#playerOverlay>.record-art-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  height:100svh!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+#playerOverlay>.record-art-backdrop img.record-backdrop-fill{display:none!important}
+#playerOverlay>.record-art-backdrop img.record-backdrop-art{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transform:none!important;
+  filter:brightness(.58) saturate(1.1)!important;
+  opacity:1!important;
+}
+#playerOverlay>.full-player{
+  position:relative!important;
+  z-index:1!important;
+  width:min(590px,100%)!important;
+  min-height:100dvh!important;
+  height:auto!important;
+  margin:0 auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  .topbar{
+    display:grid!important;
+    grid-template-columns:36px auto minmax(0,1fr)!important;
+    gap:9px!important;
+    align-items:center!important;
+  }
+  .top-spacer{display:none!important}
+  .search-box{
+    justify-self:end!important;
+    width:min(100%,240px)!important;
+    min-width:40px!important;
+    max-width:240px!important;
+    height:40px!important;
+    padding:0 10px!important;
+  }
+  .search-box input{
+    display:block!important;
+    min-width:0!important;
+    width:100%!important;
+    font-size:11px!important;
+  }
+  .search-box:focus-within{
+    position:static!important;
+    left:auto!important;
+    right:auto!important;
+    width:min(100%,240px)!important;
+  }
+  #playerOverlay{
+    height:100dvh!important;
+    min-height:100svh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  #playerOverlay>.record-art-backdrop{
+    position:fixed!important;
+    height:100vh!important;
+    height:100dvh!important;
+    height:100svh!important;
+  }
+  #playerOverlay>.full-player{
+    width:100%!important;
+    min-height:100svh!important;
+    min-height:100dvh!important;
+    height:auto!important;
+    padding:calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))!important;
+    gap:8px!important;
+  }
+  #playerOverlay .record-stage{flex:1 0 auto!important;min-height:210px!important}
+  #playerOverlay .record-stage .record-wrap{
+    width:min(68vw,34svh,285px)!important;
+    height:min(68vw,34svh,285px)!important;
+  }
+  #playerOverlay .lyrics-panel{flex:0 0 auto!important}
+}
+@media(max-width:390px){
+  .topbar{gap:7px!important}
+  .top-brand{font-size:12px!important}
+  .search-box{max-width:190px!important}
+  .search-box:focus-within{width:min(100%,190px)!important}
+  #playerOverlay>.full-player{padding-left:12px!important;padding-right:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #playerOverlay,.player-overlay{scroll-behavior:auto!important}
+}
