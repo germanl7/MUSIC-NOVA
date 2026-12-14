@@ -1,11 +1,11 @@
 {
-  "id": "/nuevo-/",
+  "id": "/MUSIC-NOVA/",
   "name": "MUSIC NOVA — Tu música, tu universo",
   "short_name": "MUSIC NOVA",
   "description": "Tu música, tu espacio.",
   "lang": "es-CO",
-  "start_url": "/nuevo-/",
-  "scope": "/nuevo-/",
+  "start_url": "/MUSIC-NOVA/",
+  "scope": "/MUSIC-NOVA/",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -30,8 +30,8 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "/nuevo-/manifest.webmanifest",
-      "id": "https://germanl7.github.io/nuevo-/"
+      "url": "/MUSIC-NOVA/manifest.webmanifest",
+      "id": "https://germanl7.github.io/MUSIC-NOVA/"
     }
   ]
 }
