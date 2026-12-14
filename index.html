@@ -546,7 +546,7 @@ $('#songList').addEventListener('click',e=>{const clear=e.target.closest('[data-
  $('#addLyrics')?.addEventListener('click',()=>{if(!current()){toast('Primero selecciona una canción');return}$('#lyricsInput').click()});
  $('#lyricsInput')?.addEventListener('change',async e=>{
   const file=e.target.files?.[0];e.target.value='';if(!file)return;
-  if(!/\\.lrc$/i.test(file.name)&&!file.type.includes('text')){toast('Selecciona un archivo .LRC');return}
+  if(!/\.lrc$/i.test(file.name)&&!file.type.includes('text')){toast('Selecciona un archivo .LRC');return}
   try{const source=await file.text(),parsed=parseLrc(source);if(!parsed.length){toast('Ese archivo no contiene marcas de tiempo LRC válidas');return}
    const next={...lyricsLibrary,[String(current()?.id)]:source};localStorage.setItem(lyricsKey,JSON.stringify(next));lyricsLibrary=next;renderLyrics();toast('Letra sincronizada guardada en este dispositivo');
   }catch{toast('No se pudo guardar la letra')}
