@@ -1613,3 +1613,13 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
  .full-track-name{margin:8px 0 2px!important;text-align:center!important}
  .full-progress{margin-top:4px!important}
 }
+
+
+/* MUSIC NOVA — portada a pantalla completa, sin marco ni recuadro */
+#playerOverlay{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;height:100svh!important;overflow:hidden!important;border-radius:0!important}
+#playerOverlay>.record-art-backdrop{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;height:100svh!important;display:block!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#playerOverlay>.record-art-backdrop img.record-backdrop-fill{display:none!important}
+#playerOverlay>.record-art-backdrop img.record-backdrop-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;display:block!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;filter:brightness(.56) saturate(1.12)!important;transform:none!important}
+#playerOverlay>.record-art-backdrop:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.24) 52%,rgba(0,0,0,.48))!important;pointer-events:none!important}
+#playerOverlay>.full-player{position:relative!important;z-index:1!important;width:100%!important;min-height:100vh!important;min-height:100dvh!important;min-height:100svh!important;box-sizing:border-box!important}
+@media(max-width:760px){#playerOverlay>.record-art-backdrop img.record-backdrop-art{object-fit:cover!important;object-position:center!important;filter:brightness(.58) saturate(1.12)!important}#playerOverlay>.full-player{width:100%!important;min-height:100svh!important;min-height:100dvh!important}}
