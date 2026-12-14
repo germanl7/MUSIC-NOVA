@@ -30,7 +30,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://germanl7.github.io/MUSIC-NOVA/manifest.webmanifest",
+      "url": "/MUSIC-NOVA/manifest.webmanifest",
       "id": "https://germanl7.github.io/MUSIC-NOVA/"
     }
   ]
