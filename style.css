@@ -1059,3 +1059,9 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
  .track-menu-volume{padding:13px 18px calc(15px + env(safe-area-inset-bottom))}
 }
 @keyframes menuSheetIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* v25 — menú del reproductor */
+.context-menu#trackMenu{z-index:120;position:fixed;right:24px;top:72px;left:auto;bottom:auto;width:min(340px,calc(100vw - 24px));max-height:min(78vh,620px)}
+.context-menu#trackMenu .track-menu-head{min-height:76px}
+.context-menu#trackMenu .track-menu-scroll button{min-height:48px}
+@media(max-width:760px){.context-menu#trackMenu{top:auto!important;left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:min(78dvh,620px)!important}.context-menu#trackMenu .track-menu-scroll{max-height:calc(78dvh - 150px)!important}}
