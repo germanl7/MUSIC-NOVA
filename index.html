@@ -152,10 +152,11 @@
   <div class="mini-controls"><button id="miniPrev" aria-label="Anterior">|◀</button><button class="mini-play" id="miniPlay" aria-label="Reproducir">▶</button><button id="miniNext" aria-label="Siguiente">▶|</button><button id="openPlayer" class="expand-button" aria-label="Abrir reproductor">⌃</button></div>
 </div>
 <div class="player-overlay" id="playerOverlay">
+  <div class="record-art-backdrop" id="recordBackdrop" aria-hidden="true"></div>
   <div class="full-player">
     <div class="full-top"><button class="icon-button" id="closePlayer">⌄</button><div><small>REPRODUCIENDO DESDE</small><b id="fullContext">Tu biblioteca</b></div><button class="icon-button" id="fullMenu">···</button></div>
     <div class="full-track-name"><h2 id="fullTitle">Elige tu primera canción</h2><p id="fullArtist">Tu música te espera</p></div>
-    <div class="record-stage"><div class="record-wrap" id="recordWrap"><div class="record-art-backdrop" id="recordBackdrop" aria-hidden="true"></div><canvas class="record-visualizer" id="recordVisualizer" aria-hidden="true"></canvas><div class="record-halo"></div><div class="record-ring"><div class="record-cover" id="recordCover">♫</div></div><div class="record-spark spark-a"></div><div class="record-spark spark-b"></div></div></div>
+    <div class="record-stage"><div class="record-wrap" id="recordWrap"><canvas class="record-visualizer" id="recordVisualizer" aria-hidden="true"></canvas><div class="record-halo"></div><div class="record-ring"><div class="record-cover" id="recordCover">♫</div></div><div class="record-spark spark-a"></div><div class="record-spark spark-b"></div></div></div>
     <div class="full-progress"><input id="seekBar" type="range" min="0" max="1000" value="0"><div><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div>
     <div class="full-controls"><button id="fullShuffle" title="Aleatorio">⤨</button><button id="fullPrev" title="Anterior">|◀</button><button class="big-play" id="fullPlay">▶</button><button id="fullNext" title="Siguiente">▶|</button><button id="fullRepeat" title="Repetir">↻</button></div>
     <div class="full-bottom"><button id="fullLike" aria-label="Favorito">♡</button><span id="trackPosition">0 / 0</span><button id="discButton" title="Efectos de sonido" aria-label="Efectos de sonido">◉</button><span class="track-position-spacer" aria-hidden="true"></span></div>
