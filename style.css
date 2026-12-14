@@ -1012,3 +1012,15 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
  #page-library .song-list .song-info b{font-size:10px!important}
  #page-library .song-list .song-info small{font-size:8px!important}
 }
+
+
+/* MUSIC NOVA v19 — separación visual del botón de mezcla */
+@media(max-width:760px){
+ #page-library #mixAll{column-gap:10px!important}
+ #page-library #mixAll>span:first-child{margin-right:2px!important}
+ #page-library #mixAll b{margin-left:3px!important}
+}
+@media(min-width:761px){
+ #page-library #mixAll{column-gap:10px!important}
+ #page-library #mixAll b{margin-left:3px!important}
+}
