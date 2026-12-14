@@ -1219,3 +1219,16 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
 .full-bottom #discButton:hover{color:#e5bb7a!important}
 .full-bottom #trackPosition{margin-left:auto!important}
 .full-bottom .track-position-spacer{display:none!important}
+
+
+/* Ajuste final solicitado: disco sin dorado ni surcos; pie en orden ♡ 4/4 ◉ */
+.record-ring{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;animation:none!important;padding:0!important}
+.record-halo{background:radial-gradient(circle,rgba(255,255,255,.035) 0%,transparent 70%)!important;filter:blur(10px)!important;opacity:.5!important;animation:none!important}
+.record-spark{display:none!important}
+.record-cover{box-shadow:inset 0 0 35px #0008!important}
+.full-bottom{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(18px,5vw,34px)!important;padding-top:16px!important}
+.full-bottom #fullLike,.full-bottom #fullLike.liked{color:#d4d9d6!important}
+.full-bottom #discButton{color:#aeb8b1!important;border:0!important;background:none!important;box-shadow:none!important}
+.full-bottom #discButton:hover{color:#fff!important}
+.full-bottom #trackPosition{margin-left:0!important;color:#9ca7a1!important}
+.full-bottom .track-position-spacer{display:none!important}
