@@ -366,7 +366,7 @@ $('#songList').addEventListener('click',e=>{const clear=e.target.closest('[data-
  // MUSIC NOVA: biblioteca de videos y archivos ocultos persistentes.
  const videoInput=$('#videoInput'),themeInput=$('#themeInput');
  async function renderVideos(){if(!state.videos.length)$('#videoGrid').innerHTML='<div class="empty-state">Todavía no has guardado videos. Pulsa «Subir videos» para añadirlos.</div>';else $('#videoGrid').innerHTML=state.videos.map(v=>'<article class="video-card"><video controls playsinline preload="metadata" src="'+v.url+'"></video><div><b>'+esc(v.title)+'</b><button data-video-delete="'+v.id+'">Quitar</button></div></article>').join('')}
- async function renderHidden(){const list=$('#hiddenList');if(!list)return;list.innerHTML=''}
+ async function renderHidden(){return}
  function renderHiddenSettings(){
   const list=$('#hiddenSettingsList'),count=$('#hiddenSettingsCount');
   if(!list||!count)return;
