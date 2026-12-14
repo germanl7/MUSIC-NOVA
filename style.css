@@ -850,3 +850,38 @@ body.library-home-active .alphabet-current{display:grid}
   #page-library .toolbar-actions .icon-button{width:30px!important;min-width:30px!important;flex-basis:30px!important}
   #page-library .toolbar-actions .snaptube-import-button{font-size:9px!important;padding:0 4px!important}
 }
+
+
+/* MUSIC NOVA v14 — controles reubicados y jerarquía clara */
+#page-library .library-import-row{display:flex;align-items:center;justify-content:flex-start;margin:4px 0 20px;width:100%}
+#page-library .library-import-row .snaptube-import-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px;border:1px solid #d9bd8350;border-radius:12px;background:linear-gradient(110deg,#d9bd8320,#d9bd8308);color:#f1dfb7;font-size:12px;font-weight:700;letter-spacing:.15px;box-shadow:0 8px 24px #0002;transition:transform .2s,border-color .2s,background .2s}
+#page-library .library-import-row .snaptube-import-button:hover{transform:translateY(-1px);border-color:#d9bd83a0;background:linear-gradient(110deg,#d9bd8330,#d9bd8310)}
+#page-library .library-import-row .snaptube-import-button span{font-size:17px;line-height:1}
+#page-library .tabs{margin-top:0!important;margin-bottom:13px!important}
+#page-library .library-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 17px!important;width:100%!important}
+#page-library .mix-button{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;width:auto!important;height:40px!important;padding:0 10px!important;border:1px solid #ffffff1b!important;border-radius:11px!important;background:#ffffff08!important}
+#page-library .mix-button>span:first-child{width:auto!important;height:auto!important;flex:0 0 auto!important;background:transparent!important;box-shadow:none!important;color:var(--gold2)!important;font-size:20px!important}
+#page-library .mix-button small{display:inline-grid!important;place-items:center!important;width:19px!important;height:19px!important;margin:0!important;border-radius:50%!important;background:#ffffff14!important;color:#f4f1e9!important;font-size:10px!important;font-weight:800!important}
+#page-library .mix-button b{display:inline!important;color:#cbd2ce!important;font-size:11px!important;font-weight:600!important}
+#page-library .toolbar-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important;width:auto!important}
+#page-library .toolbar-actions .icon-button{width:40px!important;height:40px!important;border:1px solid #ffffff1b!important;border-radius:11px!important;background:#ffffff08!important}
+@media(max-width:760px){
+ #page-library{padding-top:13px!important}
+ #page-library .library-import-row{margin:0 0 17px!important}
+ #page-library .library-import-row .snaptube-import-button{width:100%!important;min-height:43px!important;height:43px!important;justify-content:flex-start!important;padding:0 15px!important;font-size:11px!important}
+ #page-library .tabs{display:flex!important;gap:23px!important;margin:0 0 14px!important;padding:0 0 5px!important;overflow-x:auto!important;white-space:nowrap!important}
+ #page-library .library-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 14px!important;min-height:40px!important}
+ #page-library .mix-button{height:38px!important;padding:0 9px!important;gap:6px!important}
+ #page-library .mix-button>span:first-child{font-size:18px!important}
+ #page-library .mix-button small{width:18px!important;height:18px!important;font-size:9px!important}
+ #page-library .mix-button b{font-size:10px!important}
+ #page-library .toolbar-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;width:auto!important;flex:0 0 auto!important}
+ #page-library .toolbar-actions .icon-button{width:38px!important;min-width:38px!important;height:38px!important;flex:0 0 38px!important}
+}
+@media(max-width:370px){
+ #page-library .library-import-row .snaptube-import-button{min-height:41px!important;height:41px!important}
+ #page-library .tabs{gap:17px!important}
+ #page-library .mix-button{padding:0 7px!important;gap:5px!important}
+ #page-library .toolbar-actions{gap:5px!important}
+ #page-library .toolbar-actions .icon-button{width:35px!important;min-width:35px!important;height:36px!important;flex-basis:35px!important}
+}
