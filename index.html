@@ -16,7 +16,7 @@
 <title>MUSIC NOVA — Tu música, tu universo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css?v=12">
+<link rel="stylesheet" href="./style.css?v=13">
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -163,15 +163,18 @@
  let sleepTimerId=null,sleepTimerEndsAt=0;
  const state={tracks:[],hiddenTracks:[],videos:[],index:-1,pickedId:null,queue:[],likes:new Set(),shuffle:false,repeat:false,effect:'',search:'',sort:false,collectionFilter:null,settings:{},themePreview:null,themeCategory:'Todas'};
  let deferredInstallPrompt=null;
+ let installedOnDevice=false,installStatusChecked=false;
  const installButton=$('#installAppButton');
- const standaloneQuery=window.matchMedia('(display-mode: standalone)');
- const isInstalledApp=()=>standaloneQuery.matches||window.navigator.standalone===true;
- const syncInstallButton=()=>{if(!installButton)return;const installed=isInstalledApp();installButton.classList.toggle('install-ready',!!deferredInstallPrompt&&!installed);installButton.hidden=installed||!deferredInstallPrompt;installButton.setAttribute('aria-hidden',String(installed||!deferredInstallPrompt))};
+ const standaloneQuery=window.matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen), (display-mode: window-controls-overlay)');
+ const isInstalledApp=()=>standaloneQuery.matches||window.navigator.standalone===true||installedOnDevice;
+ const syncInstallButton=()=>{if(!installButton)return;const installed=isInstalledApp();const shouldShow=installStatusChecked&&!installed&&!!deferredInstallPrompt;installButton.classList.toggle('install-ready',shouldShow);installButton.hidden=!shouldShow;installButton.setAttribute('aria-hidden',String(!shouldShow))};
+ const detectInstalledApp=async()=>{try{const related=await navigator.getInstalledRelatedApps?.();installedOnDevice=Array.isArray(related)&&related.some(app=>app.platform==='webapp')}catch{installedOnDevice=false}finally{installStatusChecked=true;syncInstallButton()}};
  syncInstallButton();
+ detectInstalledApp();
  standaloneQuery.addEventListener?.('change',syncInstallButton);
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(isInstalledApp())return;deferredInstallPrompt=e;syncInstallButton()});
- window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;syncInstallButton();toast('MUSIC NOVA quedó instalada en tu dispositivo')});
- installButton?.addEventListener('click',async()=>{if(isInstalledApp()){syncInstallButton();return}if(!deferredInstallPrompt)return;const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;syncInstallButton();try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice?.outcome==='accepted'){syncInstallButton();toast('Instalación iniciada')}else{deferredInstallPrompt=null;syncInstallButton()}}catch{syncInstallButton()}});
+ window.addEventListener('appinstalled',()=>{installedOnDevice=true;deferredInstallPrompt=null;syncInstallButton();toast('MUSIC NOVA quedó instalada en tu dispositivo')});
+ installButton?.addEventListener('click',async()=>{if(isInstalledApp()){syncInstallButton();return}if(!deferredInstallPrompt)return;const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;syncInstallButton();try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice?.outcome==='accepted'){installedOnDevice=true;syncInstallButton();toast('Instalación iniciada')}else{deferredInstallPrompt=null;syncInstallButton()}}catch{syncInstallButton()}});
  const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)};
  const fmt=n=>Number.isFinite(n)&&n>0?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
