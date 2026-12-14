@@ -16,7 +16,7 @@
 <title>MUSIC NOVA — Tu música, tu universo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css?v=13">
+<link rel="stylesheet" href="./style.css?v=14">
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -45,8 +45,9 @@
   <input id="snaptubeInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus" multiple hidden><input id="videoInput" type="file" accept="video/*" multiple hidden><input id="themeInput" type="file" accept="image/*" hidden>
 </header>
 <section class="page active" id="page-library">
+  <div class="library-import-row"><button class="snaptube-import-button" id="snaptubeImportButton" type="button" title="Agregar música"><span>↓</span> Agregar música</button></div>
   <div class="tabs" id="libraryTabs"><button class="tab active" data-tab="Canciones">Canciones</button><button class="tab" data-tab="Álbumes">Álbumes</button><button class="tab" data-tab="Artistas">Artistas</button></div>
-  <div class="library-toolbar"><button class="mix-button" id="mixAll" aria-label="Mezclar todas las canciones" title="Mezclar todo"><span>⤨</span><small id="songCount">0</small></button><div class="toolbar-actions"><button class="snaptube-import-button" id="snaptubeImportButton" type="button" title="Agregar música"><span>↓</span> Agregar música</button><button class="icon-button" id="sortButton" title="Ordenar">↕</button><button class="icon-button" id="viewButton" title="Cambiar vista">☷</button></div></div>
+  <div class="library-toolbar"><button class="mix-button" id="mixAll" aria-label="Mezclar todas las canciones" title="Mezclar todo"><span>⤨</span><small id="songCount">0</small><b>música</b></button><div class="toolbar-actions"><button class="icon-button" id="sortButton" title="Ordenar">↕</button><button class="icon-button" id="viewButton" title="Cambiar vista">☷</button></div></div>
   <div class="track-header"><span>#</span><span>TÍTULO</span><span class="album-col">ÁLBUM</span><span>DURACIÓN</span><span></span></div>
    <div class="alphabet-current" id="alphabetCurrent" aria-live="polite">A</div><nav class="alphabet-index" id="alphabetIndex" aria-label="Índice alfabético"></nav>
   <div class="song-list" id="songList"><div class="empty-library"><div class="empty-disc">♫</div><h3>Tu música está por comenzar</h3><p>Importa tus canciones desde Snaptube con el botón superior.</p></div></div>
