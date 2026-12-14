@@ -933,3 +933,9 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
  #page-library .alphabet-index button{width:16px!important;font-size:7px!important}
  #page-library .alphabet-current{right:25px!important;width:26px!important;height:26px!important}
 }
+
+
+/* MUSIC NOVA — botón de mezcla con fondo negro y texto blanco */
+#page-library #mixAll{background:#000!important;color:#fff!important;border:1px solid #ffffff24!important;box-shadow:none!important}
+#page-library #mixAll span,#page-library #mixAll small,#page-library #mixAll b{color:#fff!important}
+#page-library #mixAll:hover{background:#111!important;color:#fff!important}
