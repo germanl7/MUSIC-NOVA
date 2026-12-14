@@ -907,3 +907,29 @@ body.library-home-active .alphabet-current{display:grid}
  #page-library .library-nav-row .tab{font-size:9px}
  #page-library .library-nav-row .snaptube-import-button{padding:0 5px;font-size:8px;gap:3px}
 }
+
+
+/* MUSIC NOVA v17 — lista limpia y abecedario temporal durante el desplazamiento */
+#page-library .track-header{display:none!important}
+#page-library .song-list .song-row{border:0!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#page-library .song-list .song-row:hover,#page-library .song-list .song-row.is-playing{background:#ffffff08!important}
+#page-library .song-list .letter-divider{display:none!important}
+#page-library .alphabet-index,#page-library .alphabet-current{display:none!important;opacity:0;pointer-events:none;transition:opacity .15s ease}
+body.library-home-active.library-scroll-active #page-library .alphabet-index{display:flex!important;opacity:1;pointer-events:auto}
+body.library-home-active.library-scroll-active #page-library .alphabet-current{display:grid!important;opacity:1}
+@media(max-width:760px){
+ #page-library .song-list .song-row{grid-template-columns:22px minmax(0,1fr) 48px 24px!important;gap:6px!important;min-height:59px!important;padding:7px 3px!important}
+ #page-library .song-list .song-main{min-width:0!important;gap:9px!important}
+ #page-library .song-list .song-info{min-width:0!important}
+ #page-library .song-list .song-info b,#page-library .song-list .song-info small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #page-library .alphabet-index{right:3px!important;max-height:68vh!important;padding:5px 3px!important}
+ #page-library .alphabet-index button{width:18px!important;height:13px!important;min-height:13px!important;font-size:8px!important;line-height:13px!important}
+ #page-library .alphabet-current{right:28px!important;width:29px!important;height:29px!important}
+}
+@media(max-width:370px){
+ #page-library .song-list .song-row{grid-template-columns:19px minmax(0,1fr) 42px 22px!important;gap:5px!important;padding-left:1px!important;padding-right:1px!important}
+ #page-library .song-list .song-main{gap:7px!important}
+ #page-library .song-list .song-cover,#page-library .song-list .cover-placeholder{width:36px!important;height:36px!important;flex-basis:36px!important}
+ #page-library .alphabet-index button{width:16px!important;font-size:7px!important}
+ #page-library .alphabet-current{right:25px!important;width:26px!important;height:26px!important}
+}
