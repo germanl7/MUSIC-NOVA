@@ -1530,3 +1530,17 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
  .playlist-heading-actions .gold-button{font-size:9px;padding:0 7px}
 }
 @media(prefers-reduced-motion:reduce){.lyrics-content p,.lyrics-content p.active{transition:none!important;transform:none!important}}
+
+
+/* MUSIC NOVA — restaurar portada ambiental y eliminar listas duplicadas */
+.collection-card{display:flex!important;align-items:stretch!important;gap:7px!important;min-width:0}
+.collection-open{display:flex!important;align-items:center!important;gap:12px!important;flex:1 1 auto!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;color:inherit!important;text-align:left!important;cursor:pointer!important}
+.collection-open .collection-card-copy{flex:1 1 auto!important;min-width:0!important}
+.collection-delete{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;align-self:center!important;border:1px solid #ff8d8d35!important;border-radius:10px!important;background:#ff777710!important;color:#ffaaa4!important;font-size:21px!important;line-height:1!important;cursor:pointer!important;transition:background .18s,border-color .18s,transform .18s!important}
+.collection-delete:hover,.collection-delete:focus-visible{background:#ff777727!important;border-color:#ff999988!important;transform:scale(1.04)}
+#playerOverlay{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#playerOverlay>.record-art-backdrop{position:fixed!important;inset:0!important;z-index:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;height:100svh!important;display:block!important;overflow:hidden!important;opacity:1!important;filter:none!important;transform:none!important;border-radius:0!important;mask-image:none!important;-webkit-mask-image:none!important;pointer-events:none!important;background:radial-gradient(ellipse at 50% 38%,rgba(var(--cover-accent,118,178,164),.34),transparent 68%),linear-gradient(145deg,#18211f,#080b0d 70%)!important}
+#playerOverlay>.record-art-backdrop img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:scale(1.04)!important;filter:blur(19px) brightness(.52) saturate(1.28)!important;opacity:1!important;border-radius:0!important}
+#playerOverlay>.record-art-backdrop:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.42) 48%,rgba(0,0,0,.66))!important;pointer-events:none!important}
+#playerOverlay>.full-player{position:relative!important;z-index:1!important}
+@media(max-width:760px){.collection-card{gap:6px!important;min-height:70px!important}.collection-open{gap:9px!important}.collection-delete{flex-basis:32px!important;width:32px!important;height:32px!important}}
