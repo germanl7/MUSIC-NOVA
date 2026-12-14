@@ -1206,3 +1206,16 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
 .full-bottom{margin-top:0!important;padding-top:4px!important}
 @media(max-width:760px){.record-stage{flex-direction:column!important;justify-content:center!important;gap:0!important}.record-stage .record-wrap{margin:0 auto!important}.full-controls{flex:0 0 88px!important;grid-template-rows:54px 30px!important;margin:4px 4px 0!important}.full-controls #discButton{width:29px;height:29px;min-width:29px}.full-bottom{padding-top:0!important}}
 @media(max-height:650px) and (max-width:760px){.full-controls{flex-basis:80px!important;grid-template-rows:50px 28px!important}.full-controls #discButton{width:27px;height:27px;min-width:27px}}
+
+
+/* MUSIC NOVA: reproductor negro original y accesos inferiores alineados */
+.player-overlay{background:#030708eF!important}
+.record-halo{background:conic-gradient(from 0deg,transparent,#d9bd8330,transparent,#6dd7bd2b,transparent)!important;filter:blur(calc(8px + var(--beat,0)*9px))!important;opacity:calc(.55 + var(--beat,0)*.7)!important;animation:spin 14s linear infinite!important}
+.record-ring{background:repeating-conic-gradient(from 0deg,#e6d3a4 0deg 1deg,transparent 1deg 5deg)!important;box-shadow:0 0 calc(22px + var(--beat,0)*28px) #d9bd8340,0 0 0 1px #e3c98d44!important;animation:spin 24s linear infinite!important}
+.full-controls{display:flex!important;grid-template-columns:none!important;grid-template-rows:none!important;align-items:center!important;justify-content:space-between!important;gap:0!important}
+.full-controls>button{grid-column:auto!important;grid-row:auto!important}
+.full-bottom{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;padding-top:15px!important}
+.full-bottom #discButton{width:auto!important;height:auto!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#aeb8b1!important;font-size:21px!important;line-height:1!important;box-shadow:none!important;display:inline-grid!important;place-items:center!important}
+.full-bottom #discButton:hover{color:#e5bb7a!important}
+.full-bottom #trackPosition{margin-left:auto!important}
+.full-bottom .track-position-spacer{display:none!important}
