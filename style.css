@@ -1171,3 +1171,30 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
  .full-controls{flex-basis:54px;margin:4px 2px!important}
  .full-controls .big-play{width:48px;height:48px;min-width:48px}
 }
+
+
+/* MUSIC NOVA — botón de efectos debajo de la portada */
+.record-stage{flex-direction:column!important;gap:8px!important;justify-content:center!important}
+.record-stage .record-wrap{margin:10px auto 0!important}
+.record-stage .lyrics-row{width:auto!important;height:auto!important;min-height:0!important;flex:0 0 auto!important;margin:0 auto!important;display:flex;justify-content:center;align-items:center}
+.record-stage .lyrics-row #discButton{width:31px!important;height:31px!important;min-width:31px!important;border-radius:50%;display:grid;place-items:center;font-size:15px!important}
+.track-position-spacer{display:block;width:28px;height:1px}
+.add-more-effects{display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,280px);margin:20px auto 14px;padding:13px 18px;border:1px solid #d9bd8340;border-radius:14px;background:linear-gradient(135deg,#d9bd8314,#ffffff06);color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.2px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.add-more-effects:hover{background:#d9bd8322;border-color:#d9bd8380;transform:translateY(-1px)}
+.more-effects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 22px}
+.more-effects-grid[hidden]{display:none!important}
+.more-effects-grid .visual-fx-card{min-width:0}
+.fx-spectrum .fx-preview{background:radial-gradient(circle,#173e60,#0a131f 70%)}
+.fx-orbit .fx-preview{background:radial-gradient(circle,#30214c,#10121e 72%)}
+.fx-vortex .fx-preview{background:radial-gradient(circle,#164a40,#091917 72%)}
+.fx-spectrum .fx-preview-art{box-shadow:0 0 30px #54b9ff77}
+.fx-orbit .fx-preview-art{box-shadow:0 0 30px #a77bff77}
+.fx-vortex .fx-preview-art{box-shadow:0 0 30px #49e4ad66}
+@media(max-width:760px){
+ .record-stage{gap:6px!important}
+ .record-stage .record-wrap{width:min(62vw,36svh,300px)!important;height:min(62vw,36svh,300px)!important;margin:0 auto!important}
+ .record-stage .lyrics-row{margin:2px auto 0!important}
+ .record-stage .lyrics-row #discButton{width:29px!important;height:29px!important;min-width:29px!important;font-size:14px!important}
+ .more-effects-grid{grid-template-columns:1fr;gap:12px}
+ .add-more-effects{margin:16px auto 12px}
+}
