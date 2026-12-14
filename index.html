@@ -293,7 +293,7 @@
  $('#fullShuffle').addEventListener('click',e=>{state.shuffle=!state.shuffle;e.currentTarget.classList.toggle('active',state.shuffle);$('#mixAll').classList.toggle('active',state.shuffle);saveSettings();toast(state.shuffle?'Mezcla activada':'Mezcla desactivada')});
  $('#fullRepeat').addEventListener('click',()=>cycleRepeatMode());
  $('#fullLike').addEventListener('click',async()=>{const t=current();if(!t)return;state.likes.has(t.id)?state.likes.delete(t.id):state.likes.add(t.id);await saveTrack(t);sync();renderFavorites();renderSongs();saveSettings()});
- $('#showQueue').addEventListener('click',()=>{hidePlayer();setPage('queue')});
+ // La cola se abre desde el menú de tres puntos del reproductor.
  $('#clearQueue').addEventListener('click',()=>{state.queue=[];renderQueue();saveSettings()});
  $('#fullMenu').addEventListener('click',e=>{const t=current();if(!t)return;openTrackMenu(t.id,e.currentTarget,'player')});
  // El botón Mezclar todo se reserva para alternar el modo aleatorio.
@@ -366,7 +366,7 @@ $('#songList').addEventListener('click',e=>{const clear=e.target.closest('[data-
  // MUSIC NOVA: biblioteca de videos y archivos ocultos persistentes.
  const videoInput=$('#videoInput'),themeInput=$('#themeInput');
  async function renderVideos(){if(!state.videos.length)$('#videoGrid').innerHTML='<div class="empty-state">Todavía no has guardado videos. Pulsa «Subir videos» para añadirlos.</div>';else $('#videoGrid').innerHTML=state.videos.map(v=>'<article class="video-card"><video controls playsinline preload="metadata" src="'+v.url+'"></video><div><b>'+esc(v.title)+'</b><button data-video-delete="'+v.id+'">Quitar</button></div></article>').join('')}
- async function renderHidden(){$('#hiddenList').innerHTML=''}
+ async function renderHidden(){const list=$('#hiddenList');if(!list)return;list.innerHTML=''}
  function renderHiddenSettings(){
   const list=$('#hiddenSettingsList'),count=$('#hiddenSettingsCount');
   if(!list||!count)return;
