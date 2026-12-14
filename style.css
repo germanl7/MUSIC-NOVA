@@ -1122,3 +1122,52 @@ body.library-home-active.library-scroll-active #page-library .alphabet-current{d
 .lyrics-row #discButton{width:30px!important;height:30px!important;min-width:30px;padding:0!important;border:1px solid #ffffff18!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#ffffff08!important;color:#aeb9b1!important;font-size:14px!important;line-height:1!important;box-shadow:none!important}
 .lyrics-row #discButton:hover{border-color:#d7bd8366!important;color:#e8d5aa!important}
 @media(max-width:600px){.record-wrap{width:min(290px,72vw)!important;height:min(290px,72vw)!important;margin:12px auto 12px!important}.record-ring{padding:7px!important}.lyrics-row{margin:0 0 9px!important}.lyrics-row #discButton{width:28px!important;height:28px!important;min-width:28px!important;font-size:13px!important}.effects-page-head{gap:9px}.effects-carousel{gap:10px;padding-bottom:12px}.visual-fx-card{flex-basis:min(82vw,330px)!important}.fx-preview{height:145px!important}.fx-card-copy{padding:14px!important}.fx-card-copy p{min-height:72px!important}.fx-card-actions{margin-top:13px!important}.effects-swipe-hint{display:flex;align-items:center;gap:6px}.effects-swipe-hint b{font-size:17px;color:#d9bd83}}
+
+
+/* MUSIC NOVA — reproductor móvil a pantalla completa y botón lateral */
+.record-stage{width:100%;display:flex;align-items:center;justify-content:center;gap:14px;min-width:0}
+.record-stage .record-wrap{flex:0 1 auto;margin:15px 0 18px}
+.record-stage .lyrics-row{flex:0 0 34px;width:34px;height:34px;min-height:34px;margin:0!important;display:flex;align-items:center;justify-content:center;position:relative;z-index:8}
+.record-stage .lyrics-row #discButton{width:32px!important;height:32px!important;min-width:32px!important;font-size:15px!important}
+.queue-open-button{display:inline-flex!important;align-items:center;gap:7px;padding:7px 11px!important;border:1px solid #ffffff18!important;border-radius:12px;background:#ffffff08!important}
+.queue-open-button span{font-size:18px!important}
+.queue-open-button b{font-size:10px;font-weight:650;color:#d8c69f}
+#page-queue .queue-panel{margin-top:16px}
+#page-queue .queue-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#page-queue .queue-row{min-width:0}
+@media(max-width:760px){
+ .player-overlay{inset:0!important;width:100vw;height:100vh;height:100dvh;height:100svh;overflow:hidden!important;overscroll-behavior:none;padding:0!important}
+ .full-player{width:100%!important;max-width:none!important;height:100vh;height:100dvh;height:100svh;min-height:100vh;min-height:100dvh;min-height:100svh;box-sizing:border-box;padding: max(8px,env(safe-area-inset-top)) 16px max(9px,env(safe-area-inset-bottom))!important;display:flex;flex-direction:column;justify-content:space-between;gap:0;overflow:hidden}
+ .full-top{flex:0 0 42px;min-height:42px}
+ .full-top .icon-button{width:36px;height:36px;min-width:36px}
+ .full-track-name{flex:0 0 auto;margin:10px 0 2px!important;padding:0 8px}
+ .full-track-name h2{font-size:clamp(19px,5.5vw,24px)!important;line-height:1.15;margin:0 0 5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .full-track-name p{font-size:11px!important}
+ .record-stage{flex:1 1 auto;min-height:0;width:100%;gap:clamp(8px,3vw,15px);padding:0 2px}
+ .record-stage .record-wrap{width:min(62vw,36svh,300px)!important;height:min(62vw,36svh,300px)!important;max-width:100%;max-height:100%;margin:0!important;flex:0 1 auto}
+ .record-stage .record-ring{padding:7px!important}
+ .record-stage .lyrics-row{flex:0 0 32px;width:32px;height:32px;min-height:32px;margin:0!important}
+ .record-stage .lyrics-row #discButton{width:30px!important;height:30px!important;min-width:30px!important;font-size:14px!important}
+ .full-progress{flex:0 0 auto;margin-top:3px}
+ .full-progress input{display:block;height:4px}
+ .full-progress>div{margin-top:6px;font-size:9px}
+ .full-controls{flex:0 0 62px;margin:8px 4px!important;gap:8px}
+ .full-controls button{font-size:18px}
+ .full-controls .big-play{width:56px;height:56px;min-width:56px;font-size:20px}
+ .full-bottom{flex:0 0 38px;min-height:38px;margin:0!important;padding:0 2px!important}
+ .full-bottom button{font-size:20px}
+ .queue-open-button{min-height:32px;padding:5px 9px!important}
+ .queue-open-button b{font-size:10px}
+}
+@media(max-width:380px){
+ .full-player{padding-left:12px!important;padding-right:12px!important}
+ .record-stage .record-wrap{width:min(59vw,33svh,260px)!important;height:min(59vw,33svh,260px)!important}
+ .full-controls{margin:6px 2px!important}
+ .full-controls .big-play{width:52px;height:52px;min-width:52px}
+}
+@media(max-height:650px) and (max-width:760px){
+ .full-track-name{margin:5px 0 0!important}
+ .record-stage .record-wrap{width:min(55vw,31svh,245px)!important;height:min(55vw,31svh,245px)!important}
+ .full-controls{flex-basis:54px;margin:4px 2px!important}
+ .full-controls .big-play{width:48px;height:48px;min-width:48px}
+}
