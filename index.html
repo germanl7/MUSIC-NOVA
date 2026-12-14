@@ -211,14 +211,49 @@
  function togglePlay(){if(!current()){toast('Primero importa una canción desde Snaptube');return}if(audio.paused){playbackIntent=true;audio.play().then(()=>savePlaybackSnapshot(true)).catch(()=>{playbackIntent=false;savePlaybackSnapshot(true);toast('No se pudo iniciar la reproducción')})}else{playbackIntent=false;audio.pause();savePlaybackSnapshot(true)}}
  function next(){if(!state.tracks.length)return;let i;if(state.queue.length){const id=state.queue.shift();i=state.tracks.findIndex(t=>t.id===id);renderQueue()}else i=state.shuffle&&state.tracks.length>1?(()=>{let n;do{n=Math.floor(Math.random()*state.tracks.length)}while(n===state.index);return n})():(state.index+1)%state.tracks.length;playAt(Math.max(0,i))}
  function previous(){if(!current())return;if(audio.currentTime>3){audio.currentTime=0;return}playAt((state.index-1+state.tracks.length)%state.tracks.length)}
- async function addFiles(files){const accepted=[...files].filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|flac|opus)$/i.test(f.name));if(!accepted.length){toast('No se encontraron archivos de audio compatibles');return}toast('Preparando '+accepted.length+' canciones…');let cursor=0;const added=new Array(accepted.length);const workers=Array.from({length:Math.min(4,accepted.length)},async()=>{while(cursor<accepted.length){const i=cursor++,file=accepted[i];const tags=await readAudioTags(file),fallback=file.name.replace(/\.[^.]+$/,'');let title=tags.title||fallback,artist=tags.artist||'Artista desconocido',album=tags.album||'Álbum desconocido';if(!tags.artist&&fallback.includes(' - ')){const parts=fallback.split(' - ');artist=parts.shift().trim();title=parts.join(' - ').trim()||fallback}added[i]={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()+i),title,artist,album,duration:0,blob:file,fileName:file.name,url:URL.createObjectURL(file),cover:tags.cover||''}}});await Promise.all(workers);try{await db('readwrite','tracks',store=>{for(const t of added)store.put({id:t.id,title:t.title,artist:t.artist,album:t.album,duration:t.duration,blob:t.blob,cover:t.cover||'',fileName:t.fileName||'',liked:state.likes.has(t.id)})});if(state.settings.newSongsOrder==='bottom')state.tracks.push(...added);else state.tracks.unshift(...added);render();toast(added.length+' canciones añadidas juntas a tu biblioteca')}catch(err){for(const t of added)URL.revokeObjectURL(t.url);console.error('Error al guardar el lote de música:',err);toast('No se pudo guardar el lote. Comprueba el espacio disponible');return}const pending=added.filter(t=>!t.cover);let artworkCursor=0;const artworkWorkers=Array.from({length:Math.min(2,pending.length)},async()=>{while(artworkCursor<pending.length){const t=pending[artworkCursor++];try{await lookupArtwork(t)}catch(err){console.warn(err)}}});void Promise.all(artworkWorkers)}
+ async function addFiles(files){
+  const accepted=Array.from(files||[]).filter(f=>f&&(f.type.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|flac|opus)$/i.test(f.name)));
+  if(!accepted.length){toast('No se encontraron archivos de audio compatibles');return}
+  toast('Preparando '+accepted.length+' canciones juntas…');
+  let cursor=0;const added=[],failed=[];
+  const workers=Array.from({length:Math.min(4,accepted.length)},async()=>{
+   while(cursor<accepted.length){
+    const file=accepted[cursor++];
+    try{
+     const tags=await readAudioTags(file),fallback=file.name.replace(/\.[^.]+$/,'');
+     let title=tags.title||fallback,artist=tags.artist||'Artista desconocido',album=tags.album||'Álbum desconocido';
+     if(!tags.artist&&fallback.includes(' - ')){const parts=fallback.split(' - ');artist=parts.shift().trim();title=parts.join(' - ').trim()||fallback}
+     added.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()+cursor),title,artist,album,duration:0,blob:file,fileName:file.name,url:URL.createObjectURL(file),cover:tags.cover||''});
+    }catch(err){console.warn('No se pudo leer '+file.name,err);failed.push(file.name)}
+   }
+  });
+  await Promise.all(workers);
+  if(!added.length){toast('No se pudo leer ningún archivo seleccionado');return}
+  try{
+   await db('readwrite','tracks',store=>{for(const t of added)store.put({id:t.id,title:t.title,artist:t.artist,album:t.album,duration:t.duration,blob:t.blob,cover:t.cover||'',fileName:t.fileName||'',liked:state.likes.has(t.id)})});
+   if(state.settings.newSongsOrder==='bottom')state.tracks.push(...added);else state.tracks.unshift(...added);
+   render();toast(added.length+' canciones añadidas juntas'+(failed.length?' · '+failed.length+' no se pudieron leer':''));
+  }catch(err){for(const t of added)URL.revokeObjectURL(t.url);console.error('Error al guardar el lote de música:',err);toast('No se pudo guardar el lote. Comprueba el espacio disponible');return}
+  const pending=added.filter(t=>!t.cover);let artworkCursor=0;
+  const artworkWorkers=Array.from({length:Math.min(2,pending.length)},async()=>{while(artworkCursor<pending.length){const t=pending[artworkCursor++];try{await lookupArtwork(t)}catch(err){console.warn(err)}}});
+  void Promise.all(artworkWorkers)
+ }
  function downloadLocalTrack(t){if(!t?.blob){toast('El archivo original no está disponible para descargar');return}const url=URL.createObjectURL(t.blob),a=document.createElement('a');a.href=url;const raw=t.fileName||((t.artist&&t.artist!=='Artista desconocido'?t.artist+' - ':'')+(t.title||'cancion')+'.'+((t.blob.type||'audio/mpeg').includes('mpeg')?'mp3':(t.blob.type||'audio/mpeg').split('/')[1]||'audio').replace('x-',''));a.download=raw.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);toast('Descarga preparada: '+t.title)}
  function setPage(name){document.body.classList.toggle('library-home-active',name==='library');document.body.classList.toggle('subpage-open',['equalizer','themes','hidden','settings','queue','favorites','videos'].includes(name));all('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));all('.side-link[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));hideSidebar();if(name==='videos')renderVideos();if(name==='themes')renderThemes();if(name==='hidden')renderHiddenSettings();if(name==='settings'){loadSettingsUI();restoreEQPreferences()}try{localStorage.setItem('nova-ui-state',JSON.stringify({page:name,tab:$('.tab.active')?.dataset.tab||'Canciones'}))}catch{}window.scrollTo({top:0,behavior:'smooth'})}
  function openTrackMenu(id,button){const i=state.tracks.findIndex(t=>String(t.id)===String(id));if(i<0)return;const m=$('#trackMenu'),r=button.getBoundingClientRect();m.style.top=Math.max(10,Math.min(r.bottom+5,innerHeight-390))+'px';m.style.left=Math.max(10,Math.min(r.right-245,innerWidth-257))+'px';m.dataset.index=i;m.classList.add('show')}
  const snaptubeInput=$('#snaptubeInput');
- snaptubeInput.addEventListener('change',e=>{const files=[...e.target.files];e.target.value='';if(files.length){toast('Importando música seleccionada…');addFiles(files)}});
  snaptubeInput.multiple=true;
- $('#snaptubeImportButton').addEventListener('click',()=>{toast('Puedes seleccionar varias canciones a la vez');snaptubeInput.click()});
+ snaptubeInput.setAttribute('multiple','multiple');
+ snaptubeInput.addEventListener('change',e=>{
+  const files=Array.from(e.currentTarget.files||[]);
+  if(files.length){toast('Importando '+files.length+' archivos en un solo lote…');void addFiles(files)}
+  e.currentTarget.value='';
+ });
+ $('#snaptubeImportButton').addEventListener('click',()=>{
+  snaptubeInput.multiple=true;snaptubeInput.setAttribute('multiple','multiple');
+  try{if(typeof snaptubeInput.showPicker==='function')snaptubeInput.showPicker();else snaptubeInput.click()}
+  catch{snaptubeInput.click()}
+ });
  $('#searchInput').addEventListener('input',e=>{state.collectionFilter=null;$('#page-library').classList.remove('collections-view');state.search=e.target.value.toLowerCase().trim();renderSongs()});
  $('#searchInput').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';state.search='';renderSongs();e.target.blur()}});
  audio.addEventListener('loadedmetadata',()=>{if(current()){current().duration=audio.duration;if(!current().hidden)saveTrack(current());sync();renderSongs()}});
